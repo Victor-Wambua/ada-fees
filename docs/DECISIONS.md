@@ -132,8 +132,42 @@ loaded lazily so the shell stays small.
 ## ADR-11: Test tooling
 
 **Decision.** Node's built-in test runner with native type stripping (so the code is written in erasable TypeScript: no
-enums, no parameter properties, explicit `.ts` imports), `c8` for coverage, `fast-check` for properties, Playwright
-for browsers. No test framework beyond that.
+enums, no parameter properties, explicit `.ts` imports), Node's own coverage report with 90 % thresholds, `fast-check` for
+properties, Playwright for browsers. No test framework beyond that. A coverage tool and Lighthouse were first added as dependencies
+and removed: together they brought 33 audit findings and a non-permissive licence into the tree. Lighthouse is now fetched by `npx` at
+a pinned version when `npm run lighthouse` is run.
+
+## ADR-12: Load the database engine only when a view needs it
+
+**Context.** SQLite as WebAssembly is 329 KB gzipped. The budget for a first load is 300 KB, and Lighthouse scores the first view.
+
+**Options.** (a) Load everything up front. (b) Split the engine and start it when the office or a parent page is opened. (c) Replace
+SQLite with something smaller and lose the real storage engine.
+
+**Decision.** (b). The home page and the guide are plain pages (about 90 KB). The two sign-in forms draw at once and start the runtime
+in the background; their submit waits for it. Any other office or parent view shows what is happening until the runtime is up.
+Pointing at the entrance buttons downloads the runtime script ahead of the click. The service worker is registered after the first
+interaction (or 15 seconds), so the offline copy does not compete with the first view.
+
+**Consequences.** Landing page: 90 KB, Lighthouse 100 across the board. App views still cost 488 KB on first load (the budget is
+**not met** for them; recorded in `docs/ACCEPTANCE.md`). Seeding yields to the browser every few steps so starting up does not freeze
+the page.
+
+## ADR-13: The mock gateway's cap and the guided path
+
+**Context.** The brief's guided path pays KES 3,500 by mock prompt. The owner's mock gateway caps a publishable-key payment at
+KES 1,000, and the standard says to handle over-cap amounts honestly.
+
+**Decision.** The mock gateway stays the default. An amount over the cap is explained next to the field with the allowed amount as a
+button, and an **offline simulator** (same interface, same states, no cap, no network) is offered for larger amounts and when the
+gateway is unreachable. The guided path therefore uses KES 1,000 on the mock gateway and says how to pay more. This is a deviation
+from the brief, listed in `docs/ACCEPTANCE.md`.
+
+## ADR-14: Receipts keep a snapshot, without names
+
+**Decision.** A receipt row stores what it covered (ids, terms, fee heads, amounts, the balance after) as JSON, written in the same
+transaction as the allocations. Names are read live at display time. This keeps the receipt exact (a balance "as it was") while letting
+a child be anonymised later without editing an immutable row.
 
 ## What I would change with more time
 
