@@ -23,7 +23,7 @@ const social = `<!doctype html><meta charset="utf-8"><body style="margin:0;width
     <h1 style="font:600 66px/1.08 'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;margin:28px 0 0;max-width:640px">School fees, matched to the right child.</h1>
     <p style="font-size:27px;line-height:1.4;margin:26px 0 0;color:#50565a;max-width:600px">M-Pesa payments allocated to the right child, term and fee head. A wrong admission number is a suggestion, never a guess.</p>
   </div>
-  <div style="font-size:22px;color:#50565a">Demo with sample data &middot; TypeScript, Hono, SQLite in the browser</div>
+  <div style="font-size:22px;color:#50565a">Demo with sample data &middot; SQLite runs in the browser</div>
 </div>
 <div style="align-self:center;background:#fffdf8;border:1px solid #8f8873;padding:28px 30px">
   <div style="font:600 20px 'Iowan Old Style',Georgia,serif;border-bottom:2px solid #1b1d1f;padding-bottom:10px;margin-bottom:6px">To check &middot; 3 items</div>

@@ -64,7 +64,7 @@ export function ReceiptSheet({ view }: { view: ReceiptView }) {
           <h2 className="small">
             {S.receipt.child}: {c.firstName} ({c.admission}), {c.className}
           </h2>
-          <Table caption={S.receipt.covered} stack={false}>
+          <Table caption={S.receipt.covered}>
             <THead>
               <Th>{S.receipt.termHead}</Th>
               <Th num>{S.receipt.paidNow}</Th>

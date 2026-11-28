@@ -635,6 +635,10 @@ td .btn.link {
   table.stack th {
     display: block;
   }
+  table.stack caption:not(.vh) {
+    display: block;
+    inline-size: 100%;
+  }
   table.stack thead {
     position: absolute;
     inline-size: 1px;
@@ -702,7 +706,8 @@ td .btn.link {
 .figures .big dd {
   font-size: var(--step-4);
 }
-.panel .figures dd {
+.panel .figures dd,
+.sheet .figures > div:not(.big) dd {
   font-size: var(--step-0);
   font-family: var(--font-text);
   font-weight: 600;
