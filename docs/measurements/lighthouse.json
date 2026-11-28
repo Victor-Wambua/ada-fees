@@ -1,6 +1,6 @@
 {
   "base": "http://127.0.0.1:4817",
-  "version": "13.6.0",
+  "lighthouse": "13.6.0",
   "summary": [
     {
       "name": "Landing page",
@@ -13,7 +13,7 @@
       "cls": "0",
       "tbt": "0 ms",
       "bytes": "Total size was 94 KiB",
-      "audits_below_90": [
+      "auditsBelow90": [
         "unused-javascript (0.5)",
         "network-dependency-tree-insight (0)",
         "render-blocking-insight (0)"
@@ -30,7 +30,7 @@
       "cls": "0",
       "tbt": "0 ms",
       "bytes": "Total size was 94 KiB",
-      "audits_below_90": [
+      "auditsBelow90": [
         "unused-javascript (0)",
         "network-dependency-tree-insight (0)",
         "render-blocking-insight (0)"
@@ -39,18 +39,18 @@
     {
       "name": "Parent sign-in (loads the database engine)",
       "url": "http://127.0.0.1:4817/#/pay",
-      "performance": 90,
+      "performance": 93,
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100,
       "lcp": "1.8 s",
       "cls": "0",
-      "tbt": "380 ms",
+      "tbt": "290 ms",
       "bytes": "Total size was 495 KiB",
-      "audits_below_90": [
-        "total-blocking-time (0.69)",
-        "max-potential-fid (0.55)",
-        "interactive (0.83)",
+      "auditsBelow90": [
+        "total-blocking-time (0.79)",
+        "max-potential-fid (0.72)",
+        "interactive (0.8)",
         "mainthread-work-breakdown (0)",
         "bootup-time (0)",
         "valid-source-maps (0)",
@@ -62,17 +62,22 @@
     {
       "name": "Office sign-in (loads the database engine)",
       "url": "http://127.0.0.1:4817/#/office/signin",
-      "performance": 100,
+      "performance": 95,
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100,
-      "lcp": "1.8 s",
+      "lcp": "0.8 s",
       "cls": "0",
-      "tbt": "40 ms",
+      "tbt": "260 ms",
       "bytes": "Total size was 488 KiB",
-      "audits_below_90": [
+      "auditsBelow90": [
+        "total-blocking-time (0.83)",
+        "max-potential-fid (0.78)",
+        "interactive (0.81)",
+        "mainthread-work-breakdown (0)",
+        "bootup-time (0)",
         "valid-source-maps (0)",
-        "unused-javascript (0)",
+        "unused-javascript (0.5)",
         "network-dependency-tree-insight (0)",
         "render-blocking-insight (0)"
       ]
