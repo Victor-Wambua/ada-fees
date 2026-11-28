@@ -1,0 +1,49 @@
+{
+  "name": "ada-fees",
+  "version": "0.1.0",
+  "private": true,
+  "description": "School fees collection and reconciliation: M-Pesa payments allocated to the right child, term and fee head.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "test": "node --test --test-concurrency=1 \"tests/**/*.test.ts\"",
+    "test:sqljs": "ADA_TEST_DB=sqljs node --test --test-concurrency=1 \"tests/**/*.test.ts\"",
+    "coverage": "c8 --reporter=text --reporter=json-summary --include=\"src/domain/**\" --include=\"src/server/**\" --include=\"src/shared/**\" --check-coverage --lines=90 --branches=90 node --test --test-concurrency=1 \"tests/**/*.test.ts\"",
+    "test:e2e": "playwright test",
+    "check": "npm run typecheck && npm run lint && npm test && npm run test:sqljs"
+  },
+  "dependencies": {
+    "@noble/hashes": "^2.4.0",
+    "hono": "^4.13.23",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sql.js": "^1.17.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/sql.js": "^1.16.1",
+    "@vitejs/plugin-react": "^6.3.0",
+    "c8": "^12.0.0",
+    "eslint": "^10.16.0",
+    "fast-check": "^4.11.0",
+    "globals": "^17.14.0",
+    "prettier": "^3.10.1",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vite": "^8.4.0"
+  }
+}
