@@ -29,7 +29,8 @@
     "licenses": "node scripts/licenses.ts",
     "secret-scan": "node scripts/secret-scan.ts",
     "links": "node scripts/check-links.ts",
-    "dry-run": "node scripts/dry-run-pages.ts"
+    "dry-run": "node scripts/dry-run-pages.ts",
+    "api-doc": "node scripts/api-doc.ts"
   },
   "dependencies": {
     "@noble/hashes": "^2.4.0",

@@ -9,7 +9,10 @@ import { createServer } from 'node:http';
 import { extname, join, normalize } from 'node:path';
 
 const BASE = '/ada-fees/';
-execFileSync('npx', ['vite', 'build', '--outDir', 'dist-pages'], { env: { ...process.env, BASE_PATH: BASE }, stdio: 'ignore' });
+execFileSync('npx', ['vite', 'build', '--outDir', 'dist-pages'], {
+  env: { ...process.env, BASE_PATH: BASE },
+  stdio: 'ignore',
+});
 const types: Record<string, string> = {
   '.html': 'text/html',
   '.js': 'text/javascript',
