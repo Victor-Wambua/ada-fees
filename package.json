@@ -30,7 +30,8 @@
     "secret-scan": "node scripts/secret-scan.ts",
     "links": "node scripts/check-links.ts",
     "dry-run": "node scripts/dry-run-pages.ts",
-    "api-doc": "node scripts/api-doc.ts"
+    "api-doc": "node scripts/api-doc.ts",
+    "live-check": "node scripts/live-check.ts"
   },
   "dependencies": {
     "@noble/hashes": "^2.4.0",

@@ -5,8 +5,8 @@ School fees paid by M-Pesa are matched to the right child, term and fee head, so
 **[Live demo](https://victor-wambua.github.io/ada-fees/) | [Source](https://github.com/Victor-Wambua/ada-fees) | [Case study](docs/CASE-STUDY.md)**
 · [Design decisions](docs/DECISIONS.md) · [Product definition](docs/PRODUCT.md) · [Threat model](docs/THREATS.md) · [Acceptance](docs/ACCEPTANCE.md) · [UX review](docs/UX-REVIEW.md) · [Screenshots](docs/screenshots/)
 
-| Parent pays (phone, 390 px) | Bursar overview (desktop, 1440 px) | To check (phone, dark) |
-| --- | --- | --- |
+| Parent pays (phone, 390 px)                                                                                    | Bursar overview (desktop, 1440 px)                                                                                | To check (phone, dark)                                                                                     |
+| -------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
 | ![The parent page on a phone: balance by fee head and the pay form](docs/screenshots/parent-pay-390-light.png) | ![The bursar overview: what is owed, by class, largest balances](docs/screenshots/office-overview-1440-light.png) | ![Unmatched money with close matches, on a phone in dark mode](docs/screenshots/office-check-390-dark.png) |
 
 This is a demonstration. The school, the children and every payment are made up. It is not production software, gives no legal
@@ -104,19 +104,19 @@ every other off-site request ([`e2e/support/gateway.ts`](e2e/support/gateway.ts)
 
 Full evidence per criterion is in [`docs/ACCEPTANCE.md`](docs/ACCEPTANCE.md). The short version:
 
-| Claim | Evidence |
-| --- | --- |
-| 213 unit and integration tests pass on **two SQLite engines** (node:sqlite and sql.js) | `npm run check`; CI |
-| Domain logic coverage 99 % lines, 93 % branches over `src/domain`, `src/server`, `src/shared` | `npm run coverage`: [`docs/measurements/COVERAGE.txt`](docs/measurements/COVERAGE.txt) |
-| Money invariants hold after random sequences of real operations | `tests/invariants.test.ts` (property test: allocations sum to payments, balances never negative, receipts gapless, journal balanced and agrees with the tables, audit chain intact) |
-| 51 browser tests pass on Chromium, Firefox and WebKit (12 skipped by design: PDF printing is Chromium-only, offline reload in Firefox, Tab to links in Safari) | CI; [`e2e/`](e2e/) |
-| axe: 0 violations of any level in 120 scans (30 views x 2 widths x 2 themes) | [`docs/measurements/AXE.md`](docs/measurements/AXE.md) |
-| 62 colour pairs meet WCAG contrast in both themes (lowest 3.19 for UI parts, 4.5 for text) | [`docs/measurements/CONTRAST.md`](docs/measurements/CONTRAST.md) |
-| No horizontal scroll at 320, 360, 390, 412, 768, 1024, 1280, 1440, 1920 px; 44 px targets; 200 % zoom and text; orientation change | `e2e/responsive.spec.ts` |
-| Print layouts: receipt A5, statement A4, class report A4 landscape | `e2e/print.spec.ts`, [`docs/screenshots/print/`](docs/screenshots/print/) |
-| Works offline after one visit; shows "new version ready" bar | `e2e/offline.spec.ts` |
-| Performance and Lighthouse numbers | [`docs/measurements/PERF.md`](docs/measurements/PERF.md), [`LIGHTHOUSE.md`](docs/measurements/LIGHTHOUSE.md) |
-| 0 known vulnerabilities; permissive licences; secret scan clean | [`AUDIT.txt`](docs/measurements/AUDIT.txt), [`LICENSES.md`](docs/measurements/LICENSES.md), CI |
+| Claim                                                                                                                                                          | Evidence                                                                                                                                                                            |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 213 unit and integration tests pass on **two SQLite engines** (node:sqlite and sql.js)                                                                         | `npm run check`; CI                                                                                                                                                                 |
+| Domain logic coverage 99 % lines, 93 % branches over `src/domain`, `src/server`, `src/shared`                                                                  | `npm run coverage`: [`docs/measurements/COVERAGE.txt`](docs/measurements/COVERAGE.txt)                                                                                              |
+| Money invariants hold after random sequences of real operations                                                                                                | `tests/invariants.test.ts` (property test: allocations sum to payments, balances never negative, receipts gapless, journal balanced and agrees with the tables, audit chain intact) |
+| 51 browser tests pass on Chromium, Firefox and WebKit (12 skipped by design: PDF printing is Chromium-only, offline reload in Firefox, Tab to links in Safari) | CI; [`e2e/`](e2e/)                                                                                                                                                                  |
+| axe: 0 violations of any level in 120 scans (30 views x 2 widths x 2 themes)                                                                                   | [`docs/measurements/AXE.md`](docs/measurements/AXE.md)                                                                                                                              |
+| 62 colour pairs meet WCAG contrast in both themes (lowest 3.19 for UI parts, 4.5 for text)                                                                     | [`docs/measurements/CONTRAST.md`](docs/measurements/CONTRAST.md)                                                                                                                    |
+| No horizontal scroll at 320, 360, 390, 412, 768, 1024, 1280, 1440, 1920 px; 44 px targets; 200 % zoom and text; orientation change                             | `e2e/responsive.spec.ts`                                                                                                                                                            |
+| Print layouts: receipt A5, statement A4, class report A4 landscape                                                                                             | `e2e/print.spec.ts`, [`docs/screenshots/print/`](docs/screenshots/print/)                                                                                                           |
+| Works offline after one visit; shows "new version ready" bar                                                                                                   | `e2e/offline.spec.ts`                                                                                                                                                               |
+| Performance and Lighthouse numbers                                                                                                                             | [`docs/measurements/PERF.md`](docs/measurements/PERF.md), [`LIGHTHOUSE.md`](docs/measurements/LIGHTHOUSE.md)                                                                        |
+| 0 known vulnerabilities; permissive licences; secret scan clean                                                                                                | [`AUDIT.txt`](docs/measurements/AUDIT.txt), [`LICENSES.md`](docs/measurements/LICENSES.md), CI                                                                                      |
 
 **Not verified:**
 
@@ -133,37 +133,37 @@ Full evidence per criterion is in [`docs/ACCEPTANCE.md`](docs/ACCEPTANCE.md). Th
 
 ## What is real and what is simulated
 
-| Real | Simulated |
-| --- | --- |
-| The server code, SQLite, the ledger, the allocation rules, roles, the audit log, receipts | The school, the children, the guardians, every name, phone number and receipt |
+| Real                                                                                                              | Simulated                                                                        |
+| ----------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| The server code, SQLite, the ledger, the allocation rules, roles, the audit log, receipts                         | The school, the children, the guardians, every name, phone number and receipt    |
 | The gateway contract: idempotency keys, polling, "a payment is only recorded after the gateway says it succeeded" | The Daraja side of the default gateway (a mock). The Safaricom sandbox is opt-in |
-| Hashing, sessions, CSRF, rate limits, lockout | The SMS reminders: drafts to read, nothing is sent |
+| Hashing, sessions, CSRF, rate limits, lockout                                                                     | The SMS reminders: drafts to read, nothing is sent                               |
 
 ## Failure modes
 
 What happens, and the test that proves it. "Browser" means `e2e/`; everything else is `tests/`.
 
-| Situation | What happens | Proof |
-| --- | --- | --- |
-| The network drops before the prompt is sent | Nothing is charged; the request stays on file with its key; **Try again** re-sends the same key, so the gateway replays rather than sending a second prompt | `gatewayFlow.test.ts` (dropped connection, lost answer); browser: "cannot be reached" |
-| The gateway is slow, or the answer is lost after it made the payment | A retry with the same key returns the same payment; polling continues; after the window the request ends "no answer", nothing recorded | `gatewayFlow.test.ts` |
-| The callback never arrives | Gateway ends `timed_out`; nothing recorded; a retry is a new request with a new key | `gatewayFlow.test.ts` |
-| The callback arrives twice | One payment, one receipt, one journal entry | `gatewayFlow.test.ts` (duplicate callback, concurrent) |
-| It arrives late, after the term closed | Recorded on the carried-forward arrears, never on the frozen invoice | `gatewayFlow.test.ts`, `termClose.test.ts` |
-| The gateway says `needs_review` | Never recorded; an item for a person; resolved through the statement | `gatewayFlow.test.ts`; browser: needs review |
-| The success does not match (amount, reference, currency, no receipt) | Not money: an item for a person | `gatewayFlow.test.ts` |
-| The page reloads mid-payment | The request is saved before the answer is shown; the page finds it and carries on | browser: reload in the middle of a payment |
-| Two staff act on one item (approve a bursary, resolve an exception) | One wins; the other is told it was already decided | `waivers.test.ts`, `concurrency.test.ts` |
-| Two payments race for one balance | The second spills into a visible credit; nothing goes below zero | `concurrency.test.ts` |
-| A wrong admission number on the statement | Held as received-not-matched with suggestions; a person chooses; never applied on a guess | `statementImport.test.ts`, `fuzzy.test.ts`; browser: import |
-| The same statement is imported twice, or a prompt also appears on it | Duplicates counted, nothing doubled | `statementImport.test.ts`, `gatewayFlow.test.ts` |
-| Overpayment | Visible credit, applied to the next invoice | `payments.test.ts`, `termClose.test.ts` |
-| A sibling split | The guardian's amounts are exact; excess stays on that child as credit | `allocation.test.ts`, `gatewayFlow.test.ts` |
-| Browser storage is blocked or full | The demo says so and runs from memory; nothing is silently dropped | `persistence.test.ts` |
-| A second tab opens the demo | It is told to use the first, or take over (Web Locks) | `src/web/runtime/lock.ts` |
-| The device clock is wrong | The injected clock drives everything; numbering, sign-in and the books are unaffected | `clock.test.ts` |
-| A record is edited or deleted behind the app | The database refuses; the audit chain would break | `appendOnly.test.ts` |
-| The statement has cents, a bad date or is too large | Reported with its line and reason; nothing dropped | `statement.test.ts` |
+| Situation                                                            | What happens                                                                                                                                                | Proof                                                                                 |
+| -------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| The network drops before the prompt is sent                          | Nothing is charged; the request stays on file with its key; **Try again** re-sends the same key, so the gateway replays rather than sending a second prompt | `gatewayFlow.test.ts` (dropped connection, lost answer); browser: "cannot be reached" |
+| The gateway is slow, or the answer is lost after it made the payment | A retry with the same key returns the same payment; polling continues; after the window the request ends "no answer", nothing recorded                      | `gatewayFlow.test.ts`                                                                 |
+| The callback never arrives                                           | Gateway ends `timed_out`; nothing recorded; a retry is a new request with a new key                                                                         | `gatewayFlow.test.ts`                                                                 |
+| The callback arrives twice                                           | One payment, one receipt, one journal entry                                                                                                                 | `gatewayFlow.test.ts` (duplicate callback, concurrent)                                |
+| It arrives late, after the term closed                               | Recorded on the carried-forward arrears, never on the frozen invoice                                                                                        | `gatewayFlow.test.ts`, `termClose.test.ts`                                            |
+| The gateway says `needs_review`                                      | Never recorded; an item for a person; resolved through the statement                                                                                        | `gatewayFlow.test.ts`; browser: needs review                                          |
+| The success does not match (amount, reference, currency, no receipt) | Not money: an item for a person                                                                                                                             | `gatewayFlow.test.ts`                                                                 |
+| The page reloads mid-payment                                         | The request is saved before the answer is shown; the page finds it and carries on                                                                           | browser: reload in the middle of a payment                                            |
+| Two staff act on one item (approve a bursary, resolve an exception)  | One wins; the other is told it was already decided                                                                                                          | `waivers.test.ts`, `concurrency.test.ts`                                              |
+| Two payments race for one balance                                    | The second spills into a visible credit; nothing goes below zero                                                                                            | `concurrency.test.ts`                                                                 |
+| A wrong admission number on the statement                            | Held as received-not-matched with suggestions; a person chooses; never applied on a guess                                                                   | `statementImport.test.ts`, `fuzzy.test.ts`; browser: import                           |
+| The same statement is imported twice, or a prompt also appears on it | Duplicates counted, nothing doubled                                                                                                                         | `statementImport.test.ts`, `gatewayFlow.test.ts`                                      |
+| Overpayment                                                          | Visible credit, applied to the next invoice                                                                                                                 | `payments.test.ts`, `termClose.test.ts`                                               |
+| A sibling split                                                      | The guardian's amounts are exact; excess stays on that child as credit                                                                                      | `allocation.test.ts`, `gatewayFlow.test.ts`                                           |
+| Browser storage is blocked or full                                   | The demo says so and runs from memory; nothing is silently dropped                                                                                          | `persistence.test.ts`                                                                 |
+| A second tab opens the demo                                          | It is told to use the first, or take over (Web Locks)                                                                                                       | `src/web/runtime/lock.ts`                                                             |
+| The device clock is wrong                                            | The injected clock drives everything; numbering, sign-in and the books are unaffected                                                                       | `clock.test.ts`                                                                       |
+| A record is edited or deleted behind the app                         | The database refuses; the audit chain would break                                                                                                           | `appendOnly.test.ts`                                                                  |
+| The statement has cents, a bad date or is too large                  | Reported with its line and reason; nothing dropped                                                                                                          | `statement.test.ts`                                                                   |
 
 ## Limits and non-goals
 

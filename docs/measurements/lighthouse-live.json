@@ -1,0 +1,90 @@
+{
+  "base": "https://victor-wambua.github.io/ada-fees",
+  "lighthouse": "13.6.0",
+  "summary": [
+    {
+      "name": "Landing page",
+      "url": "https://victor-wambua.github.io/ada-fees/",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "1.2 s",
+      "cls": "0",
+      "tbt": "0 ms",
+      "bytes": "Total size was 95 KiB",
+      "auditsBelow90": [
+        "unused-javascript (0)",
+        "cache-insight (0)",
+        "network-dependency-tree-insight (0)",
+        "render-blocking-insight (0.5)"
+      ]
+    },
+    {
+      "name": "Guided path",
+      "url": "https://victor-wambua.github.io/ada-fees/#/guide",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "1.2 s",
+      "cls": "0",
+      "tbt": "70 ms",
+      "bytes": "Total size was 95 KiB",
+      "auditsBelow90": [
+        "unused-javascript (0)",
+        "cache-insight (0)",
+        "network-dependency-tree-insight (0)",
+        "render-blocking-insight (0.5)"
+      ]
+    },
+    {
+      "name": "Parent sign-in (loads the database engine)",
+      "url": "https://victor-wambua.github.io/ada-fees/#/pay",
+      "performance": 94,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "1.6 s",
+      "cls": "0",
+      "tbt": "280 ms",
+      "bytes": "Total size was 498 KiB",
+      "auditsBelow90": [
+        "total-blocking-time (0.8)",
+        "max-potential-fid (0.76)",
+        "interactive (0.79)",
+        "mainthread-work-breakdown (0)",
+        "bootup-time (0)",
+        "valid-source-maps (0)",
+        "unused-javascript (0)",
+        "cache-insight (0)",
+        "network-dependency-tree-insight (0)",
+        "render-blocking-insight (0.5)"
+      ]
+    },
+    {
+      "name": "Office sign-in (loads the database engine)",
+      "url": "https://victor-wambua.github.io/ada-fees/#/office/signin",
+      "performance": 94,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "1.2 s",
+      "cls": "0",
+      "tbt": "300 ms",
+      "bytes": "Total size was 491 KiB",
+      "auditsBelow90": [
+        "total-blocking-time (0.79)",
+        "max-potential-fid (0.66)",
+        "interactive (0.84)",
+        "mainthread-work-breakdown (0)",
+        "bootup-time (0)",
+        "valid-source-maps (0)",
+        "unused-javascript (0)",
+        "cache-insight (0)",
+        "network-dependency-tree-insight (0)",
+        "render-blocking-insight (0.5)"
+      ]
+    }
+  ]
+}

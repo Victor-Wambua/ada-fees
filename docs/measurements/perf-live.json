@@ -1,0 +1,44 @@
+{
+  "base": "https://victor-wambua.github.io/ada-fees",
+  "profile": "mobile 412x823, CPU 4x, Slow 4G (1.6 Mbit/s, 150 ms), cache disabled",
+  "out": {
+    "landing": {
+      "runs": 3,
+      "totalGz": 92404,
+      "jsGz": 86873,
+      "shellJsGz": 86873,
+      "wasmGz": 0,
+      "requests": 4,
+      "hosts": [
+        "victor-wambua.github.io"
+      ],
+      "lcp": 1128,
+      "cls": 0,
+      "ready": 1139,
+      "signedIn": 0,
+      "inp": 0,
+      "marks": {}
+    },
+    "office": {
+      "runs": 3,
+      "totalGz": 499364,
+      "jsGz": 157165,
+      "shellJsGz": 86873,
+      "wasmGz": 336401,
+      "requests": 11,
+      "hosts": [
+        "victor-wambua.github.io"
+      ],
+      "lcp": 1304,
+      "cls": 0,
+      "ready": 1311,
+      "signedIn": 5498,
+      "inp": 40,
+      "marks": {
+        "ada:start": 1941,
+        "ada:engine-ready": 3919,
+        "ada:seeded": 4861
+      }
+    }
+  }
+}
