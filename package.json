@@ -21,7 +21,8 @@
     "test:e2e": "playwright test",
     "check": "npm run typecheck && npm run lint && npm test && npm run test:sqljs",
     "assets": "node scripts/assets.ts",
-    "axe": "node scripts/axe.ts"
+    "axe": "node scripts/axe.ts",
+    "contrast": "node scripts/contrast.ts"
   },
   "dependencies": {
     "@noble/hashes": "^2.4.0",
