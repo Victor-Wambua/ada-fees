@@ -48,8 +48,12 @@ export class StubGateway implements GatewayClient {
   readonly created: { input: CreatePaymentInput; key: string }[] = [];
   readonly payments = new Map<string, GatewayPayment>();
   private byKey = new Map<string, GatewayPayment>();
-  cap = 1000;
+  cap = 150_000;
   down = false;
+  /** The gateway refuses to take the request at all. */
+  failCreate = false;
+  /** The gateway takes the request and makes the payment, but the answer is lost on the way back. */
+  dropResponse = false;
   rateLimit: number | null = null;
   polls = 0;
   private n = 0;
@@ -68,7 +72,7 @@ export class StubGateway implements GatewayClient {
     };
   }
   async createPayment(input: CreatePaymentInput, key: string) {
-    if (this.down) throw new GatewayError('unreachable', 'down');
+    if (this.down || this.failCreate) throw new GatewayError('unreachable', 'down');
     const prior = this.byKey.get(key);
     if (prior) return { payment: prior, replayed: true };
     this.created.push({ input, key });
@@ -88,6 +92,7 @@ export class StubGateway implements GatewayClient {
     };
     this.payments.set(p.id, p);
     this.byKey.set(key, p);
+    if (this.dropResponse) throw new GatewayError('unreachable', 'the answer was lost');
     return { payment: p, replayed: false };
   }
   async getPayment(id: string) {

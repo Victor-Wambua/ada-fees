@@ -9,8 +9,12 @@ export function openNodeSqlite(path = ':memory:'): Db {
   const norm = (p: SqlValue[]) => p as SQLInputValue[];
   return {
     exec,
-    all: <T>(sql: string, ...params: SqlValue[]) => raw.prepare(sql).all(...norm(params)) as T[],
-    one: <T>(sql: string, ...params: SqlValue[]) => raw.prepare(sql).get(...norm(params)) as T | undefined,
+    // Node returns rows with no prototype; plain objects behave the same as the sql.js driver's.
+    all: <T>(sql: string, ...params: SqlValue[]) => raw.prepare(sql).all(...norm(params)).map((r) => ({ ...r })) as T[],
+    one: <T>(sql: string, ...params: SqlValue[]) => {
+      const r = raw.prepare(sql).get(...norm(params));
+      return r === undefined ? undefined : ({ ...r } as T);
+    },
     run(sql, ...params) {
       const r = raw.prepare(sql).run(...norm(params));
       return { changes: Number(r.changes), lastId: Number(r.lastInsertRowid) };
