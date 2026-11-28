@@ -78,7 +78,7 @@ async function body(c: Context, max: number): Promise<Record<string, unknown>> {
 const str = (v: unknown): string => (typeof v === 'string' ? v : '');
 
 /** Maps what the database says to something a person can read. Never returns SQL, paths or a stack trace. */
-function toAppError(err: unknown): AppError {
+export function toAppError(err: unknown): AppError {
   if (err instanceof AppError) return err;
   const msg = err instanceof Error ? err.message : '';
   if (msg.includes('term_closed'))

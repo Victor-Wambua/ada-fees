@@ -7,9 +7,9 @@ import { requireStaff, type Actor, type Ctx } from '../context.ts';
 import { phoneHash } from './auth.ts';
 
 const STAFF_WRITE = ['bursar'] as const;
-const text = (v: unknown, field: string, max = 60): string => {
+const text = (v: unknown, label: string, field: string, max = 60): string => {
   if (typeof v !== 'string' || v.trim() === '' || v.trim().length > max) {
-    throw new AppError('validation', `Enter ${field} (up to ${max} characters).`, { field });
+    throw new AppError('validation', `Enter ${label} (up to ${max} characters).`, { field });
   }
   return v.trim();
 };
@@ -32,7 +32,7 @@ export function addTerm(
   input: { name: unknown; startsOn: unknown; endsOn: unknown },
 ): number {
   requireStaff(actor, STAFF_WRITE);
-  const name = text(input.name, 'a term name');
+  const name = text(input.name, 'a term name', 'name');
   const startsOn = date(input.startsOn, 'startsOn');
   const endsOn = date(input.endsOn, 'endsOn');
   if (startsOn >= endsOn)
@@ -66,7 +66,7 @@ export function addTerm(
 
 export function addClass(ctx: Ctx, actor: Actor, input: { name: unknown; level: unknown }): number {
   requireStaff(actor, STAFF_WRITE);
-  const name = text(input.name, 'a class name', 30);
+  const name = text(input.name, 'a class name', 'name', 30);
   const level = Number(input.level);
   if (!Number.isInteger(level) || level < 1 || level > 20)
     throw new AppError('validation', 'Level is a number from 1 to 20.', { field: 'level' });
@@ -85,10 +85,10 @@ export function addFeeHead(
   input: { code: unknown; name: unknown; priority: unknown; appliesTo: unknown },
 ): number {
   requireStaff(actor, STAFF_WRITE);
-  const code = text(input.code, 'a short code', 12).toUpperCase();
+  const code = text(input.code, 'a short code', 'code', 12).toUpperCase();
   if (!/^[A-Z0-9_]+$/.test(code))
     throw new AppError('validation', 'Use letters, digits and underscores in the code.', { field: 'code' });
-  const name = text(input.name, 'a fee head name', 40);
+  const name = text(input.name, 'a fee head name', 'name', 40);
   const priority = Number(input.priority);
   if (!Number.isInteger(priority) || priority < 1 || priority > 99)
     throw new AppError('validation', 'Priority is a number from 1 to 99. Lower is paid first.', {
@@ -167,13 +167,13 @@ export interface StudentInput {
 
 export function addStudent(ctx: Ctx, actor: Actor, input: StudentInput): number {
   requireStaff(actor, STAFF_WRITE);
-  const admission = normaliseAccount(text(input.admission, 'an admission number', 20));
+  const admission = normaliseAccount(text(input.admission, 'an admission number', 'admission', 20));
   if (admission.length < 2)
     throw new AppError('validation', 'An admission number needs at least 2 letters or digits.', {
       field: 'admission',
     });
-  const first = text(input.firstName, 'a first name', 40);
-  const last = text(input.lastName, 'a last name', 40);
+  const first = text(input.firstName, 'a first name', 'firstName', 40);
+  const last = text(input.lastName, 'a last name', 'lastName', 40);
   if (!ctx.db.one('SELECT 1 FROM classes WHERE id = ?', input.classId))
     throw new AppError('not_found', 'That class does not exist.', {});
   try {
@@ -203,7 +203,7 @@ export function addGuardian(
   input: { name: unknown; phone: unknown; studentIds: number[] },
 ): number {
   requireStaff(actor, STAFF_WRITE);
-  const name = text(input.name, "the guardian's name", 60);
+  const name = text(input.name, "the guardian's name", 'name', 60);
   const phone = typeof input.phone === 'string' ? normalisePhone(input.phone) : null;
   if (!phone)
     throw new AppError('validation', 'Enter a Kenyan mobile number, for example 0712 000 111.', {
