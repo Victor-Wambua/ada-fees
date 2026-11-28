@@ -55,7 +55,7 @@ The full records are in [`DECISIONS.md`](DECISIONS.md). The ones that shaped the
 
 All numbers are from `docs/measurements/` and `docs/ACCEPTANCE.md`; lab numbers are labelled as such.
 
-- 213 unit and integration tests (99 % lines, 93 % branches), 51 browser tests on three engines, axe: 0 violations in 120 scans.
+- 213 unit and integration tests (99 % lines, 93 % branches), 55 browser tests on three engines, axe: 0 violations in 120 scans.
 - Landing page: 90 KB first load, LCP 0.9 s, CLS 0 on a mobile profile with 4x CPU and Slow 4G; Lighthouse 100 / 100 / 100 / 100.
 - App views: 488 KB first load (329 KB is the SQLite engine), ready in about 4.8 s on that profile; Lighthouse 93-95 performance.
 - Nothing here was measured with real users. The success measures in `PRODUCT.md` remain hypotheses.
