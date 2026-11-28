@@ -107,7 +107,7 @@ amounts and when the gateway is unreachable.
 **Decision.** Staff sign in with a username and a six-digit PIN. PINs are stored as scrypt hashes (N=16384, r=8, p=1,
 16-byte salt, `@noble/hashes`, the same library in Node and the browser so no `node:crypto` shim is needed). Five
 failures lock the account for a doubling interval. Sessions are random 128-bit tokens, stored hashed, expiring after
-12 hours idle 30 minutes. State-changing requests need a CSRF token that the session endpoint returns. A guardian
+12 hours, or after 30 minutes without use. State-changing requests need a CSRF token that the session endpoint returns. A guardian
 proves they are the guardian by giving the admission number and their phone number, which the server compares as a
 keyed hash; failures return one message, are rate limited per admission number, and never reveal which part was wrong.
 
