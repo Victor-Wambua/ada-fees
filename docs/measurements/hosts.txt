@@ -1,0 +1,10 @@
+Hosts contacted by a browser session that opens the home page, signs in as a parent, pays KES 1,000 through the mock gateway,
+signs in as the bursar and opens the class report and the payments list. Logged by e2e/privacy.spec.ts.
+
+127.0.0.1:4817 (this site): 17 requests
+mpesa-gateway.victorwambua004.workers.dev (the owner's mock M-Pesa gateway, faked by the test): 4 requests
+
+Resource types: document 1, fetch 5, other 6, script 8, stylesheet 1
+Fonts, analytics, CDNs and embeds: none requested.
+
+Content-Security-Policy present in the page (build): yes
