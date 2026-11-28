@@ -16,7 +16,12 @@ test.describe('a parent pays by prompt', () => {
     const sent = gw.callsTo(MOCK_HOST).find((c) => c.method === 'POST');
     expect(sent?.headers['idempotency-key']).toMatch(/^ada-AF[0-9A-Z]{8}-/);
     expect(sent?.headers['authorization']).toBe('Bearer pk_sandbox_duka_demo_4f9c2a7e');
-    expect(sent?.body).toMatchObject({ amount: 1000, phone: '254700000007', description: 'School fees', scenario: 'success' });
+    expect(sent?.body).toMatchObject({
+      amount: 1000,
+      phone: '254700000007',
+      description: 'School fees',
+      scenario: 'success',
+    });
     expect(String(sent?.body?.reference)).toMatch(/^AF[0-9A-Z]{8}$/);
     expect(gw.callsTo(SANDBOX_HOST)).toHaveLength(0);
 
@@ -25,7 +30,10 @@ test.describe('a parent pays by prompt', () => {
     await expect(page.getByText('KES 1,000').first()).toBeVisible();
   });
 
-  test('an amount over the mock gateway limit is explained next to the field, and the offline simulator takes it', async ({ page, gw }) => {
+  test('an amount over the mock gateway limit is explained next to the field, and the offline simulator takes it', async ({
+    page,
+    gw,
+  }) => {
     await parentSignIn(page);
     await page.getByLabel('Amount to pay (KES)').fill('3,500');
     await page.getByRole('button', { name: 'Send the prompt' }).click();
@@ -98,7 +106,9 @@ test.describe('a parent pays by prompt', () => {
     await page.getByLabel('Admission number').fill('1034');
     await page.getByLabel('Your phone number').fill('0700 000 999');
     await page.getByRole('button', { name: 'Show the balance' }).click();
-    await expect(page.getByRole('alert').filter({ hasText: 'could not match that admission number and phone number' })).toBeVisible();
+    await expect(
+      page.getByRole('alert').filter({ hasText: 'could not match that admission number and phone number' }),
+    ).toBeVisible();
     await page.getByLabel('Your phone number').fill('abc');
     await page.getByRole('button', { name: 'Show the balance' }).click();
     await expect(page.getByText('Enter a Kenyan mobile number')).toBeVisible();
@@ -107,12 +117,19 @@ test.describe('a parent pays by prompt', () => {
 });
 
 test.describe('the Safaricom sandbox option', () => {
-  test('asks every time, charges KES 1, never prefills the phone, and never touches a balance', async ({ page, gw }) => {
+  test('asks every time, charges KES 1, never prefills the phone, and never touches a balance', async ({
+    page,
+    gw,
+  }) => {
     await parentSignIn(page);
     await page.getByLabel('Safaricom sandbox (real prompt)').check();
     await expect(page.getByLabel('Phone to send the prompt to')).toHaveValue('');
-    await expect(page.getByText('This sends a real prompt to the phone number you enter. Use only your own number.')).toBeVisible();
-    await expect(page.getByText('we have not checked whether approving a sandbox prompt debits a real wallet')).toBeVisible();
+    await expect(
+      page.getByText('This sends a real prompt to the phone number you enter. Use only your own number.'),
+    ).toBeVisible();
+    await expect(
+      page.getByText('we have not checked whether approving a sandbox prompt debits a real wallet'),
+    ).toBeVisible();
     await page.getByLabel('Phone to send the prompt to').fill('0711 222 333');
 
     await page.getByRole('button', { name: 'Send a KES 1 test prompt' }).click();

@@ -73,7 +73,8 @@ export class FakeGateways {
     const localOrigin = new URL(local).origin;
     await context.route('**/*', (route) => {
       const url = new URL(route.request().url());
-      if (url.origin === localOrigin || url.protocol === 'data:' || url.protocol === 'blob:') return route.fallback();
+      if (url.origin === localOrigin || url.protocol === 'data:' || url.protocol === 'blob:')
+        return route.fallback();
       this.hostsSeen.add(url.host);
       if (url.host === MOCK_HOST || url.host === SANDBOX_HOST) return this.handle(route, url);
       return route.abort();
@@ -85,14 +86,29 @@ export class FakeGateways {
     if (req.method() === 'OPTIONS') return route.fulfill({ status: 204, headers: CORS });
     const mock = url.host === MOCK_HOST;
     const body = req.postData() ? (JSON.parse(req.postData() as string) as Record<string, unknown>) : null;
-    this.calls.push({ host: url.host, method: req.method(), path: url.pathname, headers: req.headers(), body });
+    this.calls.push({
+      host: url.host,
+      method: req.method(),
+      path: url.pathname,
+      headers: req.headers(),
+      body,
+    });
     const reply = (status: number, data: unknown, extra: Record<string, string> = {}) =>
-      route.fulfill({ status, headers: { ...CORS, 'content-type': 'application/json', ...extra }, body: JSON.stringify(data) });
+      route.fulfill({
+        status,
+        headers: { ...CORS, 'content-type': 'application/json', ...extra },
+        body: JSON.stringify(data),
+      });
     if (this.down) return route.abort('failed');
 
     if (req.method() === 'GET' && url.pathname === '/v1/config') {
       return reply(200, {
-        data: { mode: mock ? 'mock' : 'sandbox', moves_real_money: mock ? false : null, limits: { publishable_key_max_amount: mock ? 1000 : 100 }, scenarios: Object.keys(FINAL) },
+        data: {
+          mode: mock ? 'mock' : 'sandbox',
+          moves_real_money: mock ? false : null,
+          limits: { publishable_key_max_amount: mock ? 1000 : 100 },
+          scenarios: Object.keys(FINAL),
+        },
       });
     }
     if (req.method() === 'POST' && url.pathname === '/v1/payments') {
@@ -100,7 +116,8 @@ export class FakeGateways {
       const prior = this.byKey.get(key);
       if (prior) return reply(200, { data: this.view(prior) });
       const amount = Number(body?.amount);
-      if (amount > (mock ? 1000 : 100)) return reply(422, { error: { code: 'amount_exceeds_key_cap', message: 'Over the cap.' } });
+      if (amount > (mock ? 1000 : 100))
+        return reply(422, { error: { code: 'amount_exceeds_key_cap', message: 'Over the cap.' } });
       this.n += 1;
       const stored: Stored = {
         id: `pay_e2e${this.n}`,
@@ -125,7 +142,13 @@ export class FakeGateways {
   }
 
   private view(p: Stored) {
-    const final = p.override ?? (p.scenario === 'timeout_no_callback' ? 'pending' : p.polls >= this.pollsBeforeAnswer ? FINAL[p.scenario] ?? 'succeeded' : 'pending');
+    const final =
+      p.override ??
+      (p.scenario === 'timeout_no_callback'
+        ? 'pending'
+        : p.polls >= this.pollsBeforeAnswer
+          ? (FINAL[p.scenario] ?? 'succeeded')
+          : 'pending');
     const now = new Date().toISOString();
     return {
       id: p.id,
@@ -134,7 +157,9 @@ export class FakeGateways {
       currency: 'KES',
       phone_masked: '2547****007',
       status: final,
-      ...(final === 'succeeded' ? { mpesa_receipt: p.receipt, result_desc: 'The service request is processed successfully.' } : {}),
+      ...(final === 'succeeded'
+        ? { mpesa_receipt: p.receipt, result_desc: 'The service request is processed successfully.' }
+        : {}),
       ...(final === 'needs_review' ? { mpesa_receipt: p.receipt } : {}),
       ...(final === 'cancelled' ? { result_desc: 'Request cancelled by user.' } : {}),
       created_at: now,

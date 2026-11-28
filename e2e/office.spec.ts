@@ -7,11 +7,15 @@ test.describe('the bursar and the approver', () => {
     await expect(page.getByRole('heading', { level: 1, name: 'Overview' })).toBeVisible();
     await expect(page.getByText('Still owed this term')).toBeVisible();
     await expect(page.getByText('Balanced')).toBeVisible();
-    await expect(page.getByRole('table', { name: /Billed, paid and still owed for each class/ })).toBeVisible();
+    await expect(
+      page.getByRole('table', { name: /Billed, paid and still owed for each class/ }),
+    ).toBeVisible();
     await expect(page.getByRole('link', { name: /bursary request to decide/ })).toBeVisible();
   });
 
-  test('import the sample statement, then fix the wrong admission number by choosing the child', async ({ page }) => {
+  test('import the sample statement, then fix the wrong admission number by choosing the child', async ({
+    page,
+  }) => {
     await officeSignIn(page, 'bursar', '/office/imports');
     await page.getByRole('button', { name: 'Load the sample statement' }).click();
     await page.getByRole('button', { name: 'Import', exact: true }).click();
@@ -34,7 +38,9 @@ test.describe('the bursar and the approver', () => {
     await expect(page.locator('article').filter({ hasText: 'adm/1058' })).toHaveCount(0);
 
     // The typed letter O is understood too, and nothing is applied until the person chooses.
-    await expect(page.locator('article').filter({ hasText: '1O45' }).getByText('a letter typed for a digit')).toBeVisible();
+    await expect(
+      page.locator('article').filter({ hasText: '1O45' }).getByText('a letter typed for a digit'),
+    ).toBeVisible();
 
     // Importing it again changes nothing.
     await page.goto('/#/office/imports');
@@ -90,7 +96,9 @@ test.describe('the bursar and the approver', () => {
     expect(number).toMatch(/^R-\d{6}$/);
   });
 
-  test('the approver closes the term: it freezes, arrears carry forward, and a summary is kept', async ({ page }) => {
+  test('the approver closes the term: it freezes, arrears carry forward, and a summary is kept', async ({
+    page,
+  }) => {
     await officeSignIn(page, 'approver', '/office/terms');
     await page.getByRole('button', { name: 'Close this term' }).click();
     const dialog = page.getByRole('dialog', { name: 'Close Term 2?' });
@@ -101,8 +109,14 @@ test.describe('the bursar and the approver', () => {
     await expect(page.getByText('Term 3 is now open.')).toBeVisible();
     await expect(page.getByRole('row').filter({ hasText: 'Term 3' })).toContainText('Open');
     await expect(page.getByRole('row').filter({ hasText: 'Term 2' })).toContainText('Closed');
-    await page.getByRole('row').filter({ hasText: 'Term 1' }).getByRole('button', { name: 'Closing summary' }).click();
-    await expect(page.getByRole('dialog', { name: 'Closing summary' })).toContainText('Carried to the next term');
+    await page
+      .getByRole('row')
+      .filter({ hasText: 'Term 1' })
+      .getByRole('button', { name: 'Closing summary' })
+      .click();
+    await expect(page.getByRole('dialog', { name: 'Closing summary' })).toContainText(
+      'Carried to the next term',
+    );
   });
 
   test('a read-only treasurer sees the figures but no way to change them', async ({ page }) => {
@@ -119,7 +133,9 @@ test.describe('the bursar and the approver', () => {
     await officeSignIn(page, 'bursar', '/office/reminders');
     await expect(page.getByText('Ada Fees sends nothing')).toBeVisible();
     await expect(page.getByText('Not sent').first()).toBeVisible();
-    await expect(page.getByText(/contact the school office so we can check it with you/).first()).toBeVisible();
+    await expect(
+      page.getByText(/contact the school office so we can check it with you/).first(),
+    ).toBeVisible();
   });
 
   test('a fee head order the school changes is saved', async ({ page }) => {
@@ -167,17 +183,17 @@ test.describe('the bursar and the approver', () => {
     await page.goto('/#/office/check');
     await expect(page.locator('article').first()).toBeVisible();
     await page.getByRole('button', { name: 'Reset demo' }).click();
-    await Promise.all([page.waitForEvent('load'), page.getByRole('dialog').getByRole('button', { name: 'Delete and reset' }).click()]);
+    await Promise.all([
+      page.waitForEvent('load'),
+      page.getByRole('dialog').getByRole('button', { name: 'Delete and reset' }).click(),
+    ]);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-    await page.goto('/#/office/signin');
-    await page.getByRole('button', { name: /Fill in the Bursar/ }).click();
-    await page.getByRole('button', { name: 'Sign in', exact: true }).click();
-    await page.goto('/#/office/check');
+    await officeSignIn(page, 'bursar', '/office/check');
     await expect(page.getByText('Nothing to check.')).toBeVisible();
   });
 
   test('a session that has ended sends you to sign in, with a plain message', async ({ page }) => {
-    await officeSignIn(page, 'viewer' as never === 'viewer' ? 'treasurer' : 'bursar', '/office');
+    await officeSignIn(page, ('viewer' as never) === 'viewer' ? 'treasurer' : 'bursar', '/office');
     await page.evaluate(() => sessionStorage.clear());
     await page.reload();
     await expect(page.getByRole('heading', { name: 'Sign in to the office' })).toBeVisible();

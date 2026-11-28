@@ -63,9 +63,7 @@ function Root() {
   if (boot.kind === 'ready') return <App info={boot.info} saved={saved} update={update} />;
   return (
     <main id="main" tabIndex={-1} className="page">
-      <h1 id="page-title" tabIndex={-1}>
-        {S.app.name}
-      </h1>
+      <h1>{S.app.name}</h1>
       {boot.kind === 'starting' && <p role="status">{S.app.starting}</p>}
       {boot.kind === 'failed' && (
         <p role="alert">

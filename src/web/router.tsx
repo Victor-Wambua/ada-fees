@@ -55,12 +55,20 @@ export function Link({
   );
 }
 
-/** Moves focus to the page heading and sets the tab title when the view changes. */
+let firstView = true;
+
+/**
+ * Sets the tab title, and when the view changes moves focus to the page heading so a screen reader starts at the top
+ * of the new page. Not on the very first view: a keyboard user opening the site should start at the skip link.
+ */
 export function usePageTitle(title: string, path: string): void {
   useEffect(() => {
     document.title = `${title} · Ada Fees`;
-    const h1 = document.getElementById('page-title');
-    h1?.focus({ preventScroll: false });
+    if (firstView) {
+      firstView = false;
+      return;
+    }
+    document.getElementById('page-title')?.focus({ preventScroll: false });
     window.scrollTo(0, 0);
     // Only when the view changes, not on every re-render of it.
     // eslint-disable-next-line react-hooks/exhaustive-deps

@@ -8,6 +8,7 @@ import {
   useRef,
   useState,
   type InputHTMLAttributes,
+  type KeyboardEvent,
   type ReactNode,
   type SelectHTMLAttributes,
   type TextareaHTMLAttributes,
@@ -279,6 +280,27 @@ export function FormError({ message }: { message: string }) {
 
 // ---- dialog --------------------------------------------------------------------------------------------------------
 
+const FOCUSABLE =
+  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+/** Keeps Tab and Shift+Tab inside the dialog: from the last control to the first, and back. */
+function trapTab(e: KeyboardEvent<HTMLDialogElement>): void {
+  if (e.key !== 'Tab') return;
+  const items = [...e.currentTarget.querySelectorAll<HTMLElement>(FOCUSABLE)].filter(
+    (el) => el.offsetParent !== null || el === document.activeElement,
+  );
+  const first = items[0];
+  const last = items.at(-1);
+  if (!first || !last) return;
+  if (e.shiftKey && document.activeElement === first) {
+    e.preventDefault();
+    last.focus();
+  } else if (!e.shiftKey && document.activeElement === last) {
+    e.preventDefault();
+    first.focus();
+  }
+}
+
 /** The native <dialog>: it traps focus, closes on Escape, and returns focus to what opened it. */
 export function Dialog({
   open,
@@ -300,7 +322,7 @@ export function Dialog({
     if (!open && d.open) d.close();
   }, [open]);
   return (
-    <dialog ref={ref} aria-labelledby={titleId} onClose={onClose}>
+    <dialog ref={ref} aria-labelledby={titleId} onClose={onClose} onKeyDown={trapTab}>
       {open && (
         <div>
           <h2 id={titleId}>{title}</h2>
@@ -348,7 +370,15 @@ export function Alert({
  * A table wrapper that scrolls sideways only if it has to. When it does, it becomes a labelled, focusable region so a
  * keyboard user can scroll it (otherwise it is not a tab stop at all).
  */
-export function Table({ caption, children, stack = true }: { caption: string; children: ReactNode; stack?: boolean }) {
+export function Table({
+  caption,
+  children,
+  stack = true,
+}: {
+  caption: string;
+  children: ReactNode;
+  stack?: boolean;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const [scrolls, setScrolls] = useState(false);
   useEffect(() => {
@@ -361,7 +391,11 @@ export function Table({ caption, children, stack = true }: { caption: string; ch
     return () => ro.disconnect();
   }, []);
   return (
-    <div ref={ref} className="table-wrap" {...(scrolls ? { tabIndex: 0, role: 'region', 'aria-label': caption } : {})}>
+    <div
+      ref={ref}
+      className="table-wrap"
+      {...(scrolls ? { tabIndex: 0, role: 'region', 'aria-label': caption } : {})}
+    >
       <table className={stack ? 'stack' : undefined} role="table">
         <caption>{caption}</caption>
         {children}

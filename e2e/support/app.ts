@@ -1,7 +1,11 @@
 import { expect, type Page } from '@playwright/test';
 
 export type Role = 'bursar' | 'approver' | 'treasurer';
-const LABEL: Record<Role, RegExp> = { bursar: /Fill in the Bursar/, approver: /Fill in the Deputy head/, treasurer: /Fill in the Board treasurer/ };
+const LABEL: Record<Role, RegExp> = {
+  bursar: /Fill in the Bursar/,
+  approver: /Fill in the Deputy head/,
+  treasurer: /Fill in the Board treasurer/,
+};
 
 /** Opens the office and signs in as a sample account, through the real sign-in form. */
 export async function officeSignIn(page: Page, role: Role = 'bursar', goto = '/office'): Promise<void> {

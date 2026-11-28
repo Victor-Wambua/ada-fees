@@ -186,6 +186,13 @@ a:hover {
   min-height: var(--target);
   letter-spacing: 0.01em;
 }
+.page-head nav a,
+.banner a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
+  padding-inline: var(--s-1);
+}
 .brand span {
   color: var(--accent);
 }
@@ -221,7 +228,11 @@ a:hover {
 }
 .grid-2 {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--s-6);
+}
+.grid-2 > * {
+  min-width: 0;
 }
 .prose {
   max-width: var(--measure);
@@ -237,7 +248,11 @@ a:hover {
 
 .shell {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--s-5);
+}
+.shell > * {
+  min-width: 0;
 }
 .nav {
   border-block-end: var(--rule-w) solid var(--rule);
@@ -462,6 +477,7 @@ fieldset {
 }
 .form-grid {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--s-4);
 }
 @media (min-width: 40rem) {
@@ -651,9 +667,10 @@ td .btn.link {
 }
 .figures > div {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: var(--s-4);
+  gap: var(--s-1) var(--s-4);
   padding-block: var(--s-2);
   border-block-end: var(--rule-w) solid var(--rule);
 }
@@ -662,6 +679,8 @@ td .btn.link {
 }
 .figures dd {
   margin: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
   font-family: var(--font-display);
   font-size: var(--step-2);
   font-weight: 600;
