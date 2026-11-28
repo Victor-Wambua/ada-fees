@@ -1,3 +1,4 @@
+import assert from 'node:assert/strict';
 import initSqlJs from 'sql.js';
 import { createServer } from '../src/server/bootstrap.ts';
 import type { Actor, Ctx, Config } from '../src/server/context.ts';
@@ -196,7 +197,7 @@ export async function fixture(opts: { invoice?: boolean; cfg?: Partial<Config> }
     setup.setFee(ctx, bursar, { termId: term, classId: form2, feeHeadId: tuition, amount: 12_000 });
   }
   const st = (admission: string, first: string, classId: number, boarding = false) =>
-    setup.addStudent(ctx, bursar, { admission, firstName: first, lastName: 'Test', classId, boarding });
+    setup.addStudent(ctx, bursar, { admission, firstName: first, lastName: 'Zuri', classId, boarding });
   const s1 = st('1001', 'Ann', form1, true);
   const s2 = st('1002', 'Ben', form1);
   const s3 = st('1003', 'Cy', form2);
@@ -231,3 +232,59 @@ export const guardianActor = (f: Fixture, guardianId: number, name = 'Guardian')
 let n = 0;
 /** A fresh, valid statement receipt number. */
 export const receiptNo = (): string => `TST${String(++n).padStart(7, '0')}`;
+
+/** An HTTP-level client for the Hono app, with a cookie jar like a browser's (through the demo's bridge headers). */
+export class Client {
+  private readonly f: Fixture;
+  private readonly jar = new Map<string, string>();
+  csrf = '';
+  constructor(f: Fixture) {
+    this.f = f;
+  }
+  async request(
+    method: string,
+    path: string,
+    body?: unknown,
+    extra: Record<string, string> = {},
+  ): Promise<{ status: number; json: any; headers: Headers }> {
+    const headers: Record<string, string> = {
+      'x-ada-cookie': [...this.jar].map(([k, v]) => `${k}=${v}`).join('; '),
+      ...(method === 'GET' ? {} : { 'x-requested-with': 'ada-fees', 'content-type': 'application/json' }),
+      ...(this.csrf ? { 'x-csrf-token': this.csrf } : {}),
+      ...extra,
+    };
+    const res = await this.f.app.request(`http://ada.test${path}`, {
+      method,
+      headers,
+      ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+    });
+    const set = res.headers.get('x-ada-set-cookie');
+    if (set) {
+      for (const c of JSON.parse(`[${set}]`) as { name: string; value: string; maxAge: number }[]) {
+        if (c.maxAge === 0) this.jar.delete(c.name);
+        else this.jar.set(c.name, c.value);
+      }
+    }
+    const text = await res.text();
+    let json: any = null;
+    try {
+      json = text ? JSON.parse(text) : null;
+    } catch {
+      /* csv or other */
+    }
+    return { status: res.status, json, headers: res.headers };
+  }
+  get = (path: string) => this.request('GET', path);
+  post = (path: string, body: unknown = {}) => this.request('POST', path, body);
+  put = (path: string, body: unknown = {}) => this.request('PUT', path, body);
+  async signIn(username: string, pin = '123456'): Promise<void> {
+    const r = await this.post('/api/auth/login', { username, pin });
+    assert(r.status === 200, `sign-in failed: ${JSON.stringify(r.json)}`);
+    this.csrf = r.json.data.csrf;
+  }
+  async guardianSignIn(admission: string, phone: string): Promise<{ status: number; json: any }> {
+    const r = await this.post('/api/guardian/login', { admission, phone });
+    if (r.status === 200) this.csrf = r.json.data.csrf;
+    return r;
+  }
+}
