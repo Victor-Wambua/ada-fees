@@ -9,8 +9,24 @@ export interface Clock {
 
 export const systemClock: Clock = { now: () => Date.now() };
 
+/** A clock whose time can be moved to a given instant. The demo seed uses it to build a believable history. */
+export interface TimeControl extends Clock {
+  travelTo(ms: number): void;
+}
+
+/** The real clock plus an offset: it keeps running, and `travelTo` moves where it starts. `travelTo(Date.now())` resets it. */
+export class TravelClock implements TimeControl {
+  private shift = 0;
+  now(): number {
+    return Date.now() + this.shift;
+  }
+  travelTo(ms: number): void {
+    this.shift = ms - Date.now();
+  }
+}
+
 /** A clock a test (or the demo's "skip ahead") can move. */
-export class ManualClock implements Clock {
+export class ManualClock implements TimeControl {
   private t: number;
   constructor(startMs: number) {
     this.t = startMs;
@@ -19,6 +35,9 @@ export class ManualClock implements Clock {
     return this.t;
   }
   set(ms: number): void {
+    this.t = ms;
+  }
+  travelTo(ms: number): void {
     this.t = ms;
   }
   advance(ms: number): void {
