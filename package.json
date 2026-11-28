@@ -24,7 +24,8 @@
     "axe": "node scripts/axe.ts",
     "contrast": "node scripts/contrast.ts",
     "perf": "node scripts/perf.ts",
-    "lighthouse": "node scripts/lighthouse.ts"
+    "lighthouse": "node scripts/lighthouse.ts",
+    "screenshots": "node scripts/screenshots.ts"
   },
   "dependencies": {
     "@noble/hashes": "^2.4.0",

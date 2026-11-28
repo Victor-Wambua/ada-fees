@@ -41,20 +41,35 @@ const INIT = `
 async function once(scenario: 'landing' | 'office'): Promise<Run> {
   const launchOptions = process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {};
   const browser = await chromium.launch(launchOptions);
-  const context = await browser.newContext({ viewport: { width: 412, height: 823 }, deviceScaleFactor: 2.625, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
+  const context = await browser.newContext({
+    viewport: { width: 412, height: 823 },
+    deviceScaleFactor: 2.625,
+    isMobile: true,
+    hasTouch: true,
+    serviceWorkers: 'block',
+  });
   const page = await context.newPage();
   await page.addInitScript(INIT);
   const cdp = await context.newCDPSession(page);
   await cdp.send('Network.enable');
   await cdp.send('Network.setCacheDisabled', { cacheDisabled: true });
-  await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 150, downloadThroughput: (1.6 * 1024 * 1024) / 8, uploadThroughput: (750 * 1024) / 8 });
+  await cdp.send('Network.emulateNetworkConditions', {
+    offline: false,
+    latency: 150,
+    downloadThroughput: (1.6 * 1024 * 1024) / 8,
+    uploadThroughput: (750 * 1024) / 8,
+  });
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
 
   const sizes: { url: string; gz: number; type: string }[] = [];
   page.on('response', async (r) => {
     try {
       const body = await r.body();
-      sizes.push({ url: r.url(), gz: gzipSync(body, { level: 9 }).length, type: r.headers()['content-type'] ?? '' });
+      sizes.push({
+        url: r.url(),
+        gz: gzipSync(body, { level: 9 }).length,
+        type: r.headers()['content-type'] ?? '',
+      });
     } catch {
       /* a redirect or an aborted request has no body */
     }
@@ -77,15 +92,22 @@ async function once(scenario: 'landing' | 'office'): Promise<Run> {
     await page.getByRole('button', { name: 'Sign in', exact: true }).click();
     await page.getByRole('button', { name: 'Sign out' }).waitFor({ timeout: 120_000 });
     signedIn = Date.now() - started;
-    await page.getByRole('link', { name: 'Students' }).click().catch(() => undefined);
-    await page.getByRole('button', { name: 'Menu' }).click({ timeout: 2000 }).catch(() => undefined);
+    await page
+      .getByRole('link', { name: 'Students' })
+      .click()
+      .catch(() => undefined);
+    await page
+      .getByRole('button', { name: 'Menu' })
+      .click({ timeout: 2000 })
+      .catch(() => undefined);
     await page.waitForTimeout(800);
   }
 
   const m = await page.evaluate(() => {
     const perf = (window as unknown as { __perf: { lcp: number; cls: number; inp: number } }).__perf;
     const marks: Record<string, number> = {};
-    for (const e of performance.getEntriesByType('mark')) if (e.name.startsWith('ada:')) marks[e.name] = Math.round(e.startTime);
+    for (const e of performance.getEntriesByType('mark'))
+      if (e.name.startsWith('ada:')) marks[e.name] = Math.round(e.startTime);
     return { ...perf, marks };
   });
   await browser.close();
@@ -136,7 +158,14 @@ for (const scenario of ['landing', 'office'] as const) {
 stop();
 
 mkdirSync('docs/measurements', { recursive: true });
-writeFileSync('docs/measurements/perf.json', JSON.stringify({ base: BASE, profile: 'mobile 412x823, CPU 4x, Slow 4G (1.6 Mbit/s, 150 ms), cache disabled', out }, null, 2) + '\n');
+writeFileSync(
+  'docs/measurements/perf.json',
+  JSON.stringify(
+    { base: BASE, profile: 'mobile 412x823, CPU 4x, Slow 4G (1.6 Mbit/s, 150 ms), cache disabled', out },
+    null,
+    2,
+  ) + '\n',
+);
 const row = (name: string, r: Run & { runs: number }) =>
   `| ${name} | ${kb(r.totalGz)} KB | ${kb(r.shellJsGz)} KB | ${kb(r.jsGz)} KB | ${kb(r.wasmGz)} KB | ${r.requests} | ${(r.lcp / 1000).toFixed(2)} s | ${r.cls} | ${r.inp} ms | ${(r.ready / 1000).toFixed(1)} s | ${r.signedIn ? (r.signedIn / 1000).toFixed(1) + ' s' : ''} |`;
 const md = [

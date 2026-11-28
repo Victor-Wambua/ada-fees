@@ -11,7 +11,8 @@ function block(selector: RegExp): Record<string, string> {
   const m = selector.exec(css);
   if (!m) throw new Error(`no block for ${selector}`);
   const out: Record<string, string> = {};
-  for (const [, k, v] of (m[1] as string).matchAll(/--([a-z0-9-]+):\s*(#[0-9a-fA-F]{6})\s*;/g)) out[k as string] = v as string;
+  for (const [, k, v] of (m[1] as string).matchAll(/--([a-z0-9-]+):\s*(#[0-9a-fA-F]{6})\s*;/g))
+    out[k as string] = v as string;
   return out;
 }
 
@@ -67,7 +68,10 @@ const pairs: Pair[] = [
 
 const rows: string[] = [];
 let failures = 0;
-for (const [name, theme] of [['Light', light], ['Dark', dark]] as const) {
+for (const [name, theme] of [
+  ['Light', light],
+  ['Dark', dark],
+] as const) {
   for (const p of pairs) {
     const fg = theme[p.fg];
     const bg = theme[p.bg];
@@ -75,7 +79,9 @@ for (const [name, theme] of [['Light', light], ['Dark', dark]] as const) {
     const r = ratio(fg, bg);
     const ok = r >= p.need;
     if (!ok) failures++;
-    rows.push(`| ${name} | ${p.what} | \`${fg}\` on \`${bg}\` | ${r.toFixed(2)} | ${p.need} | ${ok ? 'Pass' : 'FAIL'} |`);
+    rows.push(
+      `| ${name} | ${p.what} | \`${fg}\` on \`${bg}\` | ${r.toFixed(2)} | ${p.need} | ${ok ? 'Pass' : 'FAIL'} |`,
+    );
   }
 }
 const md = [

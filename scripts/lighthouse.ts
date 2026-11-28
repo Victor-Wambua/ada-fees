@@ -18,25 +18,64 @@ const views = [
 ] as const;
 
 const stop = await ensureServer();
-const chrome = await chromeLauncher.launch({ chromePath: process.env.CHROME_PATH, chromeFlags: ['--headless=new', '--no-sandbox'] });
+const chrome = await chromeLauncher.launch({
+  chromePath: process.env.CHROME_PATH,
+  chromeFlags: ['--headless=new', '--no-sandbox'],
+});
 const rows: string[] = [];
 const summary: Record<string, unknown>[] = [];
 for (const [name, url] of views) {
-  const result = await lighthouse(url, { port: chrome.port, output: 'json', logLevel: 'error', onlyCategories: ['performance', 'accessibility', 'best-practices', 'seo'] });
+  const result = await lighthouse(url, {
+    port: chrome.port,
+    output: 'json',
+    logLevel: 'error',
+    onlyCategories: ['performance', 'accessibility', 'best-practices', 'seo'],
+  });
   const lhr = result?.lhr;
   if (!lhr) throw new Error(`no result for ${url}`);
   const score = (k: string) => Math.round(((lhr.categories[k]?.score as number) ?? 0) * 100);
   const metric = (id: string) => lhr.audits[id]?.displayValue ?? '';
-  rows.push(`| ${name} | ${score('performance')} | ${score('accessibility')} | ${score('best-practices')} | ${score('seo')} | ${metric('largest-contentful-paint')} | ${metric('cumulative-layout-shift')} | ${metric('total-blocking-time')} | ${metric('total-byte-weight')} |`);
+  rows.push(
+    `| ${name} | ${score('performance')} | ${score('accessibility')} | ${score('best-practices')} | ${score('seo')} | ${metric('largest-contentful-paint')} | ${metric('cumulative-layout-shift')} | ${metric('total-blocking-time')} | ${metric('total-byte-weight')} |`,
+  );
   const failed = Object.values(lhr.audits)
-    .filter((a) => a.score !== null && a.score < 0.9 && a.scoreDisplayMode !== 'informative' && a.scoreDisplayMode !== 'notApplicable')
+    .filter(
+      (a) =>
+        a.score !== null &&
+        a.score < 0.9 &&
+        a.scoreDisplayMode !== 'informative' &&
+        a.scoreDisplayMode !== 'notApplicable',
+    )
     .map((a) => `${a.id} (${a.score})`);
-  summary.push({ name, url, performance: score('performance'), accessibility: score('accessibility'), bestPractices: score('best-practices'), seo: score('seo'), lcp: metric('largest-contentful-paint'), cls: metric('cumulative-layout-shift'), tbt: metric('total-blocking-time'), bytes: metric('total-byte-weight'), audits_below_90: failed });
+  summary.push({
+    name,
+    url,
+    performance: score('performance'),
+    accessibility: score('accessibility'),
+    bestPractices: score('best-practices'),
+    seo: score('seo'),
+    lcp: metric('largest-contentful-paint'),
+    cls: metric('cumulative-layout-shift'),
+    tbt: metric('total-blocking-time'),
+    bytes: metric('total-byte-weight'),
+    audits_below_90: failed,
+  });
 }
 await chrome.kill();
 stop();
 mkdirSync('docs/measurements', { recursive: true });
-writeFileSync('docs/measurements/lighthouse.json', JSON.stringify({ base: BASE, version: (await import('lighthouse/package.json', { with: { type: 'json' } })).default.version, summary }, null, 2) + '\n');
+writeFileSync(
+  'docs/measurements/lighthouse.json',
+  JSON.stringify(
+    {
+      base: BASE,
+      version: (await import('lighthouse/package.json', { with: { type: 'json' } })).default.version,
+      summary,
+    },
+    null,
+    2,
+  ) + '\n',
+);
 const md = [
   '# Lighthouse (mobile)',
   '',
@@ -46,7 +85,9 @@ const md = [
   '|---|---|---|---|---|---|---|---|---|',
   ...rows,
   '',
-  ...summary.filter((s) => (s.audits_below_90 as string[]).length).map((s) => `- ${s.name}: audits below 0.9: ${(s.audits_below_90 as string[]).join(', ')}`),
+  ...summary
+    .filter((s) => (s.audits_below_90 as string[]).length)
+    .map((s) => `- ${s.name}: audits below 0.9: ${(s.audits_below_90 as string[]).join(', ')}`),
   '',
 ].join('\n');
 writeFileSync('docs/measurements/LIGHTHOUSE.md', md);

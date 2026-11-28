@@ -689,6 +689,11 @@ td .btn.link {
 .figures .big dd {
   font-size: var(--step-4);
 }
+.panel .figures dd {
+  font-size: var(--step-0);
+  font-family: var(--font-text);
+  font-weight: 600;
+}
 .bar {
   display: block;
   inline-size: 100%;

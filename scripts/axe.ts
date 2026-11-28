@@ -28,7 +28,12 @@ async function scan(page: Page, view: string, width: number, scheme: string): Pr
     view,
     width,
     scheme,
-    violations: r.violations.map((v) => ({ id: v.id, impact: v.impact ?? 'minor', help: v.help, nodes: v.nodes.length })),
+    violations: r.violations.map((v) => ({
+      id: v.id,
+      impact: v.impact ?? 'minor',
+      help: v.help,
+      nodes: v.nodes.length,
+    })),
   });
 }
 
@@ -39,14 +44,23 @@ async function go(page: Page, hash: string): Promise<void> {
 }
 
 async function run(browser: Browser, width: number, scheme: 'light' | 'dark'): Promise<void> {
-  const context = await browser.newContext({ baseURL: BASE, viewport: { width, height: 900 }, colorScheme: scheme });
+  const context = await browser.newContext({
+    baseURL: BASE,
+    viewport: { width, height: 900 },
+    colorScheme: scheme,
+  });
   const gw = new FakeGateways();
   await gw.install(context, BASE);
   const page = await context.newPage();
   const s = (view: string) => scan(page, view, width, scheme);
 
   // public
-  for (const [name, hash] of [['home', '/'], ['guide', '/guide'], ['office sign-in', '/office/signin'], ['parent sign-in', '/pay']] as const) {
+  for (const [name, hash] of [
+    ['home', '/'],
+    ['guide', '/guide'],
+    ['office sign-in', '/office/signin'],
+    ['parent sign-in', '/pay'],
+  ] as const) {
     await go(page, hash);
     await s(name);
   }
@@ -114,7 +128,10 @@ async function run(browser: Browser, width: number, scheme: 'light' | 'dark'): P
   await go(page, `/office/statement/${sid}`);
   await s('office statement');
   await go(page, '/office/payments');
-  await page.getByRole('link', { name: /^R-\d{6}$/ }).first().click();
+  await page
+    .getByRole('link', { name: /^R-\d{6}$/ })
+    .first()
+    .click();
   await page.waitForSelector('article.receipt-sheet');
   await s('office receipt');
 
@@ -135,14 +152,23 @@ async function run(browser: Browser, width: number, scheme: 'light' | 'dark'): P
 const stop = await ensureServer();
 const launchOptions = process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {};
 const browser = await chromium.launch(launchOptions);
-for (const scheme of ['light', 'dark'] as const) for (const width of [320, 1440]) await run(browser, width, scheme);
+for (const scheme of ['light', 'dark'] as const)
+  for (const width of [320, 1440]) await run(browser, width, scheme);
 await browser.close();
 stop();
 
 mkdirSync('docs/measurements', { recursive: true });
 writeFileSync('docs/measurements/axe.json', JSON.stringify(rows, null, 2) + '\n');
-const bad = rows.flatMap((r) => r.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => ({ ...v, view: r.view, width: r.width, scheme: r.scheme })));
-const minor = rows.flatMap((r) => r.violations.filter((v) => v.impact !== 'serious' && v.impact !== 'critical').map((v) => ({ ...v, view: r.view, width: r.width, scheme: r.scheme })));
+const bad = rows.flatMap((r) =>
+  r.violations
+    .filter((v) => v.impact === 'serious' || v.impact === 'critical')
+    .map((v) => ({ ...v, view: r.view, width: r.width, scheme: r.scheme })),
+);
+const minor = rows.flatMap((r) =>
+  r.violations
+    .filter((v) => v.impact !== 'serious' && v.impact !== 'critical')
+    .map((v) => ({ ...v, view: r.view, width: r.width, scheme: r.scheme })),
+);
 const views = new Set(rows.map((r) => r.view));
 const md = [
   '# axe results',
@@ -152,8 +178,28 @@ const md = [
   `- Serious or critical violations: **${bad.length}**`,
   `- Moderate or minor violations: **${minor.length}**`,
   '',
-  ...(bad.length ? ['## Serious or critical', '', ...bad.map((b) => `- ${b.view} (${b.width}px, ${b.scheme}): ${b.id} (${b.impact}), ${b.nodes} node(s): ${b.help}`), ''] : []),
-  ...(minor.length ? ['## Moderate or minor', '', ...minor.map((b) => `- ${b.view} (${b.width}px, ${b.scheme}): ${b.id} (${b.impact}), ${b.nodes} node(s): ${b.help}`), ''] : []),
+  ...(bad.length
+    ? [
+        '## Serious or critical',
+        '',
+        ...bad.map(
+          (b) =>
+            `- ${b.view} (${b.width}px, ${b.scheme}): ${b.id} (${b.impact}), ${b.nodes} node(s): ${b.help}`,
+        ),
+        '',
+      ]
+    : []),
+  ...(minor.length
+    ? [
+        '## Moderate or minor',
+        '',
+        ...minor.map(
+          (b) =>
+            `- ${b.view} (${b.width}px, ${b.scheme}): ${b.id} (${b.impact}), ${b.nodes} node(s): ${b.help}`,
+        ),
+        '',
+      ]
+    : []),
   '## Views scanned',
   '',
   ...[...views].map((v) => `- ${v}`),
@@ -162,5 +208,6 @@ const md = [
 writeFileSync('docs/measurements/AXE.md', md);
 console.log(`scans: ${rows.length}, serious/critical: ${bad.length}, other: ${minor.length}`);
 for (const b of bad) console.log(`  ${b.view} ${b.width} ${b.scheme}: ${b.id} (${b.impact}) x${b.nodes}`);
-for (const b of minor.slice(0, 20)) console.log(`  (minor) ${b.view} ${b.width} ${b.scheme}: ${b.id} x${b.nodes}`);
+for (const b of minor.slice(0, 20))
+  console.log(`  (minor) ${b.view} ${b.width} ${b.scheme}: ${b.id} x${b.nodes}`);
 if (bad.length > 0) process.exit(1);
