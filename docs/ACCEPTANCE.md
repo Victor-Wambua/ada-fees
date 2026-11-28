@@ -10,9 +10,9 @@ Standard: <https://github.com/Victor-Wambua/engineering-standards/blob/main/QUAL
 
 ## 1. Summary
 
-| Met     | Not met    | Not verified |
-| ------- | ---------- | ------------ |
-| **MET** | **NOTMET** | **NV**       |
+| Met | Not met | Not verified |
+| --- | ------- | ------------ |
+| 43  | 2       | 4            |
 
 **Not met:** (R3) the GitHub social preview image is not uploaded (no API; the file is ready); (F1b) first-load transfer for the app views is 488 KB against a 300 KB budget (the SQLite engine is 329 KB gzipped); the
 landing page is 90 KB and meets it (F1b). The static host cannot send the security headers (S1, noted). The guided path pays
