@@ -52,10 +52,12 @@ export async function startRuntime(opts: RuntimeOptions): Promise<Runtime> {
     store = memoryStore();
   }
 
+  let persister: Persister | null = null;
+  const touch = () => persister?.touch();
   let db: Db | null = null;
   if (stored) {
     try {
-      const candidate = openSqlJs(SQL, stored);
+      const candidate = openSqlJs(SQL, stored, touch);
       if (storedSchemaVersion(candidate) === SCHEMA_VERSION) db = candidate;
       else candidate.close();
     } catch {
@@ -63,7 +65,7 @@ export async function startRuntime(opts: RuntimeOptions): Promise<Runtime> {
     }
   }
   const fresh = db === null;
-  const live: Db = db ?? openSqlJs(SQL);
+  const live: Db = db ?? openSqlJs(SQL, undefined, touch);
   const t2 = performance.now();
 
   const clock = new TravelClock();
@@ -71,21 +73,22 @@ export async function startRuntime(opts: RuntimeOptions): Promise<Runtime> {
   if (fresh) await seedDemo(ctx, clock);
   const t3 = performance.now();
 
-  const persister = new Persister(store, () => live.export(), opts.onStatus);
+  const saver = new Persister(store, () => live.export(), opts.onStatus);
+  persister = saver;
   if (!storageOk) opts.onStatus('unavailable');
   const jar = new CookieJar(typeof sessionStorage === 'undefined' ? null : sessionStorage);
-  installApi(app, opts.base, jar, () => persister.touch());
-  if (fresh) persister.touch();
+  installApi(app, opts.base, jar, () => saver.flush());
+  if (fresh) saver.touch();
 
   // A change made just before the tab is closed or hidden must not be lost.
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'hidden') void persister.flush();
+    if (document.visibilityState === 'hidden') void saver.flush();
   });
-  window.addEventListener('pagehide', () => void persister.flush());
+  window.addEventListener('pagehide', () => void saver.flush());
 
   return {
     fresh,
-    persister,
+    persister: saver,
     jar,
     async reset() {
       try {

@@ -2,7 +2,8 @@ import type { Database, SqlJsStatic, SqlValue as SqlJsValue } from 'sql.js';
 import { makeTx, type Db, type SqlValue } from './types.ts';
 
 /** SQLite as WebAssembly. Used in the browser demo and in tests. */
-export function openSqlJs(SQL: SqlJsStatic, bytes?: Uint8Array): Db {
+/** `onWrite` is called after any statement that changed rows, so a host can save the database. */
+export function openSqlJs(SQL: SqlJsStatic, bytes?: Uint8Array, onWrite?: () => void): Db {
   const raw: Database = new SQL.Database(bytes);
   raw.run('PRAGMA foreign_keys = ON');
   const exec = (sql: string) => void raw.run(sql);
@@ -33,6 +34,7 @@ export function openSqlJs(SQL: SqlJsStatic, bytes?: Uint8Array): Db {
         st.free();
       }
       const changes = raw.getRowsModified();
+      if (changes > 0) onWrite?.();
       const last = raw.exec('SELECT last_insert_rowid()')[0]?.values[0]?.[0];
       return { changes, lastId: Number(last ?? 0) };
     },

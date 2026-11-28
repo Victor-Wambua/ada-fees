@@ -49,7 +49,7 @@ export class CookieJar {
  * would get them answered by a server. Every other request (scripts, styles, the SQLite WASM file, and the two
  * payment-gateway calls the server code makes) goes to the network as normal.
  */
-export function installApi(app: Requestable, base: string, jar: CookieJar, onWrite: () => void): void {
+export function installApi(app: Requestable, base: string, jar: CookieJar, afterRequest: () => Promise<void>): void {
   const realFetch = window.fetch.bind(window);
   window.fetch = async (input: RequestInfo | URL, init?: RequestInit): Promise<Response> => {
     const req = new Request(input, init);
@@ -66,7 +66,8 @@ export function installApi(app: Requestable, base: string, jar: CookieJar, onWri
       signal: req.signal,
     });
     jar.apply(res.headers.get('x-ada-set-cookie'));
-    if (req.method !== 'GET') onWrite();
+    // The page only sees an answer once whatever it changed has been saved, so a reload right after cannot lose it.
+    await afterRequest();
     return res;
   };
 }
