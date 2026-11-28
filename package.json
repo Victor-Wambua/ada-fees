@@ -20,7 +20,8 @@
     "coverage": "c8 --reporter=text --reporter=json-summary --include=\"src/domain/**\" --include=\"src/server/**\" --include=\"src/shared/**\" --check-coverage --lines=90 --branches=90 node --import ./tests/guard.ts --test --test-concurrency=1 \"tests/**/*.test.ts\"",
     "test:e2e": "playwright test",
     "check": "npm run typecheck && npm run lint && npm test && npm run test:sqljs",
-    "assets": "node scripts/assets.ts"
+    "assets": "node scripts/assets.ts",
+    "axe": "node scripts/axe.ts"
   },
   "dependencies": {
     "@noble/hashes": "^2.4.0",

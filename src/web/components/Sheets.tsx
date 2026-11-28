@@ -14,11 +14,11 @@ const channelName = (r: ReceiptView['payment']) =>
 export function ReceiptSheet({ view }: { view: ReceiptView }) {
   const simulated = view.payment.provider === 'simulator' || view.payment.provider === 'gateway_mock';
   return (
-    <article className="sheet receipt-sheet" aria-labelledby="receipt-h">
+    <article className="sheet receipt-sheet" aria-labelledby="page-title">
       <div className="masthead">
         <div>
           <p className="small muted">{view.school.name}</p>
-          <h1 id="receipt-h" tabIndex={-1}>
+          <h1 id="page-title" tabIndex={-1}>
             {S.receipt.heading}
           </h1>
         </div>
@@ -125,11 +125,11 @@ export function StatementSheet({ ledger, preparedOn }: { ledger: StudentLedger; 
     { billed: 0, paid: 0, waived: 0, balance: 0 },
   );
   return (
-    <article className="sheet wide statement-sheet" aria-labelledby="statement-h">
+    <article className="sheet wide statement-sheet" aria-labelledby="page-title">
       <div className="masthead">
         <div>
           <p className="small muted">{ledger.school.name}</p>
-          <h1 id="statement-h" tabIndex={-1}>
+          <h1 id="page-title" tabIndex={-1}>
             {S.statement.title}
           </h1>
         </div>

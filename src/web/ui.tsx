@@ -344,17 +344,24 @@ export function Alert({
 
 // ---- tables: real tables with explicit roles, stacked into rows on narrow screens ------------------------------------------
 
-export function Table({
-  caption,
-  children,
-  stack = true,
-}: {
-  caption: string;
-  children: ReactNode;
-  stack?: boolean;
-}) {
+/**
+ * A table wrapper that scrolls sideways only if it has to. When it does, it becomes a labelled, focusable region so a
+ * keyboard user can scroll it (otherwise it is not a tab stop at all).
+ */
+export function Table({ caption, children, stack = true }: { caption: string; children: ReactNode; stack?: boolean }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [scrolls, setScrolls] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const check = () => setScrolls(el.scrollWidth > el.clientWidth + 1);
+    check();
+    const ro = new ResizeObserver(check);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
   return (
-    <div className="table-wrap">
+    <div ref={ref} className="table-wrap" {...(scrolls ? { tabIndex: 0, role: 'region', 'aria-label': caption } : {})}>
       <table className={stack ? 'stack' : undefined} role="table">
         <caption>{caption}</caption>
         {children}

@@ -565,6 +565,7 @@ caption {
 }
 th,
 td {
+  overflow-wrap: anywhere;
   text-align: start;
   padding: var(--s-2) var(--s-3);
   border-block-end: var(--rule-w) solid var(--rule);

@@ -1,0 +1,722 @@
+[
+  {
+    "view": "home",
+    "width": 320,
+    "scheme": "light",
+    "violations": []
+  },
+  {
+    "view": "guide",
+    "width": 320,
+    "scheme": "light",
+    "violations": []
+  },
+  {
+    "view": "office sign-in",
+    "width": 320,
+    "scheme": "light",
+    "violations": []
+  },
+  {
+    "view": "parent sign-in",
+    "width": 320,
+    "scheme": "light",
+    "violations": []
+  },
+  {
+    "view": "parent sign-in with errors",
+    "width": 320,
+    "scheme": "light",
+    "violations": []
+  },
+  {
+    "view": "parent balance",
+    "width": 320,
+    "scheme": "light",
+    "violations": []
+  },
+  {
+    "view": "parent balance with split",
+    "width": 320,
+    "scheme": "light",
+    "violations": []
+  },
+  {
+    "view": "parent sandbox gate",
+    "width": 320,
+    "scheme": "light",
+    "violations": []
+  },
+  {
+    "view": "parent waiting for M-Pesa",
+    "width": 320,
+    "scheme": "light",
+    "violations": []
+  },
+  {
+    "view": "parent payment received",
+    "width": 320,
+    "scheme": "light",
+    "violations": []
+  },
+  {
+    "view": "parent receipt",
+    "width": 320,
+    "scheme": "light",
+    "violations": []
+  },
+  {
+    "view": "parent statement",
+    "width": 320,
+    "scheme": "light",
+    "violations": []
+  },
+  {
+    "view": "office imports",
+    "width": 320,
+    "scheme": "light",
+    "violations": []
+  },
+  {
+    "view": "office imports with result",
+    "width": 320,
+    "scheme": "light",
+    "violations": []
+  },
+  {
+    "view": "office overview",
+    "width": 320,
+    "scheme": "light",
+    "violations": []
+  },
+  {
+    "view": "office students",
+    "width": 320,
+    "scheme": "light",
+    "violations": []
+  },
+  {
+    "view": "office payments",
+    "width": 320,
+    "scheme": "light",
+    "violations": []
+  },
+  {
+    "view": "office to check",
+    "width": 320,
+    "scheme": "light",
+    "violations": []
+  },
+  {
+    "view": "office bursaries",
+    "width": 320,
+    "scheme": "light",
+    "violations": []
+  },
+  {
+    "view": "office terms",
+    "width": 320,
+    "scheme": "light",
+    "violations": []
+  },
+  {
+    "view": "office set up",
+    "width": 320,
+    "scheme": "light",
+    "violations": []
+  },
+  {
+    "view": "office reports",
+    "width": 320,
+    "scheme": "light",
+    "violations": []
+  },
+  {
+    "view": "office reminders",
+    "width": 320,
+    "scheme": "light",
+    "violations": []
+  },
+  {
+    "view": "office to check, confirm dialog",
+    "width": 320,
+    "scheme": "light",
+    "violations": []
+  },
+  {
+    "view": "office student",
+    "width": 320,
+    "scheme": "light",
+    "violations": []
+  },
+  {
+    "view": "office statement",
+    "width": 320,
+    "scheme": "light",
+    "violations": []
+  },
+  {
+    "view": "office receipt",
+    "width": 320,
+    "scheme": "light",
+    "violations": []
+  },
+  {
+    "view": "office close-term dialog",
+    "width": 320,
+    "scheme": "light",
+    "violations": []
+  },
+  {
+    "view": "office activity log",
+    "width": 320,
+    "scheme": "light",
+    "violations": []
+  },
+  {
+    "view": "office bursaries (approver)",
+    "width": 320,
+    "scheme": "light",
+    "violations": []
+  },
+  {
+    "view": "home",
+    "width": 1440,
+    "scheme": "light",
+    "violations": []
+  },
+  {
+    "view": "guide",
+    "width": 1440,
+    "scheme": "light",
+    "violations": []
+  },
+  {
+    "view": "office sign-in",
+    "width": 1440,
+    "scheme": "light",
+    "violations": []
+  },
+  {
+    "view": "parent sign-in",
+    "width": 1440,
+    "scheme": "light",
+    "violations": []
+  },
+  {
+    "view": "parent sign-in with errors",
+    "width": 1440,
+    "scheme": "light",
+    "violations": []
+  },
+  {
+    "view": "parent balance",
+    "width": 1440,
+    "scheme": "light",
+    "violations": []
+  },
+  {
+    "view": "parent balance with split",
+    "width": 1440,
+    "scheme": "light",
+    "violations": []
+  },
+  {
+    "view": "parent sandbox gate",
+    "width": 1440,
+    "scheme": "light",
+    "violations": []
+  },
+  {
+    "view": "parent waiting for M-Pesa",
+    "width": 1440,
+    "scheme": "light",
+    "violations": []
+  },
+  {
+    "view": "parent payment received",
+    "width": 1440,
+    "scheme": "light",
+    "violations": []
+  },
+  {
+    "view": "parent receipt",
+    "width": 1440,
+    "scheme": "light",
+    "violations": []
+  },
+  {
+    "view": "parent statement",
+    "width": 1440,
+    "scheme": "light",
+    "violations": []
+  },
+  {
+    "view": "office imports",
+    "width": 1440,
+    "scheme": "light",
+    "violations": []
+  },
+  {
+    "view": "office imports with result",
+    "width": 1440,
+    "scheme": "light",
+    "violations": []
+  },
+  {
+    "view": "office overview",
+    "width": 1440,
+    "scheme": "light",
+    "violations": []
+  },
+  {
+    "view": "office students",
+    "width": 1440,
+    "scheme": "light",
+    "violations": []
+  },
+  {
+    "view": "office payments",
+    "width": 1440,
+    "scheme": "light",
+    "violations": []
+  },
+  {
+    "view": "office to check",
+    "width": 1440,
+    "scheme": "light",
+    "violations": []
+  },
+  {
+    "view": "office bursaries",
+    "width": 1440,
+    "scheme": "light",
+    "violations": []
+  },
+  {
+    "view": "office terms",
+    "width": 1440,
+    "scheme": "light",
+    "violations": []
+  },
+  {
+    "view": "office set up",
+    "width": 1440,
+    "scheme": "light",
+    "violations": []
+  },
+  {
+    "view": "office reports",
+    "width": 1440,
+    "scheme": "light",
+    "violations": []
+  },
+  {
+    "view": "office reminders",
+    "width": 1440,
+    "scheme": "light",
+    "violations": []
+  },
+  {
+    "view": "office to check, confirm dialog",
+    "width": 1440,
+    "scheme": "light",
+    "violations": []
+  },
+  {
+    "view": "office student",
+    "width": 1440,
+    "scheme": "light",
+    "violations": []
+  },
+  {
+    "view": "office statement",
+    "width": 1440,
+    "scheme": "light",
+    "violations": []
+  },
+  {
+    "view": "office receipt",
+    "width": 1440,
+    "scheme": "light",
+    "violations": []
+  },
+  {
+    "view": "office close-term dialog",
+    "width": 1440,
+    "scheme": "light",
+    "violations": []
+  },
+  {
+    "view": "office activity log",
+    "width": 1440,
+    "scheme": "light",
+    "violations": []
+  },
+  {
+    "view": "office bursaries (approver)",
+    "width": 1440,
+    "scheme": "light",
+    "violations": []
+  },
+  {
+    "view": "home",
+    "width": 320,
+    "scheme": "dark",
+    "violations": []
+  },
+  {
+    "view": "guide",
+    "width": 320,
+    "scheme": "dark",
+    "violations": []
+  },
+  {
+    "view": "office sign-in",
+    "width": 320,
+    "scheme": "dark",
+    "violations": []
+  },
+  {
+    "view": "parent sign-in",
+    "width": 320,
+    "scheme": "dark",
+    "violations": []
+  },
+  {
+    "view": "parent sign-in with errors",
+    "width": 320,
+    "scheme": "dark",
+    "violations": []
+  },
+  {
+    "view": "parent balance",
+    "width": 320,
+    "scheme": "dark",
+    "violations": []
+  },
+  {
+    "view": "parent balance with split",
+    "width": 320,
+    "scheme": "dark",
+    "violations": []
+  },
+  {
+    "view": "parent sandbox gate",
+    "width": 320,
+    "scheme": "dark",
+    "violations": []
+  },
+  {
+    "view": "parent waiting for M-Pesa",
+    "width": 320,
+    "scheme": "dark",
+    "violations": []
+  },
+  {
+    "view": "parent payment received",
+    "width": 320,
+    "scheme": "dark",
+    "violations": []
+  },
+  {
+    "view": "parent receipt",
+    "width": 320,
+    "scheme": "dark",
+    "violations": []
+  },
+  {
+    "view": "parent statement",
+    "width": 320,
+    "scheme": "dark",
+    "violations": []
+  },
+  {
+    "view": "office imports",
+    "width": 320,
+    "scheme": "dark",
+    "violations": []
+  },
+  {
+    "view": "office imports with result",
+    "width": 320,
+    "scheme": "dark",
+    "violations": []
+  },
+  {
+    "view": "office overview",
+    "width": 320,
+    "scheme": "dark",
+    "violations": []
+  },
+  {
+    "view": "office students",
+    "width": 320,
+    "scheme": "dark",
+    "violations": []
+  },
+  {
+    "view": "office payments",
+    "width": 320,
+    "scheme": "dark",
+    "violations": []
+  },
+  {
+    "view": "office to check",
+    "width": 320,
+    "scheme": "dark",
+    "violations": []
+  },
+  {
+    "view": "office bursaries",
+    "width": 320,
+    "scheme": "dark",
+    "violations": []
+  },
+  {
+    "view": "office terms",
+    "width": 320,
+    "scheme": "dark",
+    "violations": []
+  },
+  {
+    "view": "office set up",
+    "width": 320,
+    "scheme": "dark",
+    "violations": []
+  },
+  {
+    "view": "office reports",
+    "width": 320,
+    "scheme": "dark",
+    "violations": []
+  },
+  {
+    "view": "office reminders",
+    "width": 320,
+    "scheme": "dark",
+    "violations": []
+  },
+  {
+    "view": "office to check, confirm dialog",
+    "width": 320,
+    "scheme": "dark",
+    "violations": []
+  },
+  {
+    "view": "office student",
+    "width": 320,
+    "scheme": "dark",
+    "violations": []
+  },
+  {
+    "view": "office statement",
+    "width": 320,
+    "scheme": "dark",
+    "violations": []
+  },
+  {
+    "view": "office receipt",
+    "width": 320,
+    "scheme": "dark",
+    "violations": []
+  },
+  {
+    "view": "office close-term dialog",
+    "width": 320,
+    "scheme": "dark",
+    "violations": []
+  },
+  {
+    "view": "office activity log",
+    "width": 320,
+    "scheme": "dark",
+    "violations": []
+  },
+  {
+    "view": "office bursaries (approver)",
+    "width": 320,
+    "scheme": "dark",
+    "violations": []
+  },
+  {
+    "view": "home",
+    "width": 1440,
+    "scheme": "dark",
+    "violations": []
+  },
+  {
+    "view": "guide",
+    "width": 1440,
+    "scheme": "dark",
+    "violations": []
+  },
+  {
+    "view": "office sign-in",
+    "width": 1440,
+    "scheme": "dark",
+    "violations": []
+  },
+  {
+    "view": "parent sign-in",
+    "width": 1440,
+    "scheme": "dark",
+    "violations": []
+  },
+  {
+    "view": "parent sign-in with errors",
+    "width": 1440,
+    "scheme": "dark",
+    "violations": []
+  },
+  {
+    "view": "parent balance",
+    "width": 1440,
+    "scheme": "dark",
+    "violations": []
+  },
+  {
+    "view": "parent balance with split",
+    "width": 1440,
+    "scheme": "dark",
+    "violations": []
+  },
+  {
+    "view": "parent sandbox gate",
+    "width": 1440,
+    "scheme": "dark",
+    "violations": []
+  },
+  {
+    "view": "parent waiting for M-Pesa",
+    "width": 1440,
+    "scheme": "dark",
+    "violations": []
+  },
+  {
+    "view": "parent payment received",
+    "width": 1440,
+    "scheme": "dark",
+    "violations": []
+  },
+  {
+    "view": "parent receipt",
+    "width": 1440,
+    "scheme": "dark",
+    "violations": []
+  },
+  {
+    "view": "parent statement",
+    "width": 1440,
+    "scheme": "dark",
+    "violations": []
+  },
+  {
+    "view": "office imports",
+    "width": 1440,
+    "scheme": "dark",
+    "violations": []
+  },
+  {
+    "view": "office imports with result",
+    "width": 1440,
+    "scheme": "dark",
+    "violations": []
+  },
+  {
+    "view": "office overview",
+    "width": 1440,
+    "scheme": "dark",
+    "violations": []
+  },
+  {
+    "view": "office students",
+    "width": 1440,
+    "scheme": "dark",
+    "violations": []
+  },
+  {
+    "view": "office payments",
+    "width": 1440,
+    "scheme": "dark",
+    "violations": []
+  },
+  {
+    "view": "office to check",
+    "width": 1440,
+    "scheme": "dark",
+    "violations": []
+  },
+  {
+    "view": "office bursaries",
+    "width": 1440,
+    "scheme": "dark",
+    "violations": []
+  },
+  {
+    "view": "office terms",
+    "width": 1440,
+    "scheme": "dark",
+    "violations": []
+  },
+  {
+    "view": "office set up",
+    "width": 1440,
+    "scheme": "dark",
+    "violations": []
+  },
+  {
+    "view": "office reports",
+    "width": 1440,
+    "scheme": "dark",
+    "violations": []
+  },
+  {
+    "view": "office reminders",
+    "width": 1440,
+    "scheme": "dark",
+    "violations": []
+  },
+  {
+    "view": "office to check, confirm dialog",
+    "width": 1440,
+    "scheme": "dark",
+    "violations": []
+  },
+  {
+    "view": "office student",
+    "width": 1440,
+    "scheme": "dark",
+    "violations": []
+  },
+  {
+    "view": "office statement",
+    "width": 1440,
+    "scheme": "dark",
+    "violations": []
+  },
+  {
+    "view": "office receipt",
+    "width": 1440,
+    "scheme": "dark",
+    "violations": []
+  },
+  {
+    "view": "office close-term dialog",
+    "width": 1440,
+    "scheme": "dark",
+    "violations": []
+  },
+  {
+    "view": "office activity log",
+    "width": 1440,
+    "scheme": "dark",
+    "violations": []
+  },
+  {
+    "view": "office bursaries (approver)",
+    "width": 1440,
+    "scheme": "dark",
+    "violations": []
+  }
+]
