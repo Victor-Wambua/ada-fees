@@ -12,6 +12,9 @@ import { gzipSync } from 'node:zlib';
 import { chromium } from '@playwright/test';
 import { BASE, ensureServer } from './serve.ts';
 
+/** Local and live runs write to different files, so one does not overwrite the other. */
+const TAG = /127\.0\.0\.1|localhost/.test(BASE) ? 'local' : 'live';
+
 const RUNS = 3;
 const median = (xs: number[]) => [...xs].sort((a, b) => a - b)[Math.floor(xs.length / 2)] as number;
 const kb = (n: number) => Math.round((n / 1024) * 10) / 10;
@@ -159,7 +162,7 @@ stop();
 
 mkdirSync('docs/measurements', { recursive: true });
 writeFileSync(
-  'docs/measurements/perf.json',
+  `docs/measurements/perf-${TAG}.json`,
   JSON.stringify(
     { base: BASE, profile: 'mobile 412x823, CPU 4x, Slow 4G (1.6 Mbit/s, 150 ms), cache disabled', out },
     null,
@@ -183,5 +186,5 @@ const md = [
   `Database start marks (ms since navigation, office run): ${JSON.stringify(out.office?.marks)}.`,
   '',
 ].join('\n');
-writeFileSync('docs/measurements/PERF.md', md);
+writeFileSync(`docs/measurements/PERF-${TAG}.md`, md);
 console.log(md);

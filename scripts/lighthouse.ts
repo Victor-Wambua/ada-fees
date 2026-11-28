@@ -11,6 +11,9 @@ import { spawnSync } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { BASE, ensureServer } from './serve.ts';
 
+/** Local and live runs write to different files, so one does not overwrite the other. */
+const TAG = /127\.0\.0\.1|localhost/.test(BASE) ? 'local' : 'live';
+
 const VERSION = '13.6.0';
 const views = [
   ['Landing page', `${BASE}/`],
@@ -77,7 +80,7 @@ for (const [name, url] of views) {
 stop();
 mkdirSync('docs/measurements', { recursive: true });
 writeFileSync(
-  'docs/measurements/lighthouse.json',
+  `docs/measurements/lighthouse-${TAG}.json`,
   JSON.stringify({ base: BASE, lighthouse: VERSION, summary }, null, 2) + '\n',
 );
 const md = [
@@ -94,5 +97,5 @@ const md = [
     .map((s) => `- ${s.name}: audits scoring below 0.9: ${(s.auditsBelow90 as string[]).join(', ')}`),
   '',
 ].join('\n');
-writeFileSync('docs/measurements/LIGHTHOUSE.md', md);
+writeFileSync(`docs/measurements/LIGHTHOUSE-${TAG}.md`, md);
 console.log(md);
