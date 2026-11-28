@@ -175,6 +175,7 @@ export function createApp(opts: AppOptions): Hono<AppEnv> {
 
   // ---- staff reads ------------------------------------------------------------------------------------------
   app.get('/api/dashboard', staff, (c) => c.json({ data: reports.dashboard(ctx, A(c)) }));
+  app.get('/api/counts', staff, (c) => c.json({ data: reports.counts(ctx, A(c)) }));
   app.get('/api/structure', staff, (c) => c.json({ data: reports.listStructure(ctx, A(c)) }));
   app.get('/api/students', staff, (c) => {
     const classId = c.req.query('classId');

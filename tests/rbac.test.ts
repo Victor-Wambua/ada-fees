@@ -14,6 +14,7 @@ interface Endpoint {
 const ALL: Role[] = ['viewer', 'bursar', 'approver'];
 const endpoints = (f: Fixture): Endpoint[] => [
   { method: 'GET', path: '/api/dashboard', allow: ALL },
+  { method: 'GET', path: '/api/counts', allow: ALL },
   { method: 'GET', path: '/api/structure', allow: ALL },
   { method: 'GET', path: '/api/students', allow: ALL },
   { method: 'GET', path: `/api/students/${f.ids.s1}`, allow: ALL },

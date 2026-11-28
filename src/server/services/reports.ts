@@ -139,6 +139,16 @@ export function dashboard(ctx: Ctx, actor: Actor): Dashboard {
   };
 }
 
+/** The two numbers the menu shows next to "To check" and "Bursaries". Cheap: no ledger check. */
+export function counts(ctx: Ctx, actor: Actor): { exceptionsOpen: number; waiversPending: number } {
+  requireStaff(actor, READ);
+  const n = (sql: string) => ctx.db.one<{ n: number }>(sql)?.n ?? 0;
+  return {
+    exceptionsOpen: n(`SELECT COUNT(*) AS n FROM exceptions WHERE status = 'open'`),
+    waiversPending: n(`SELECT COUNT(*) AS n FROM waivers WHERE status = 'requested'`),
+  };
+}
+
 export interface LineView {
   lineId: number;
   termId: number;
@@ -154,6 +164,7 @@ export interface LineView {
 }
 
 export interface StudentLedger {
+  school: { name: string; paybill: string };
   student: {
     id: number;
     admission: string;
@@ -162,6 +173,8 @@ export interface StudentLedger {
     className: string;
     boarding: boolean;
     transport: boolean;
+    status: string;
+    anonymised: boolean;
   };
   lines: LineView[];
   credit: number;
@@ -291,7 +304,11 @@ export function ledgerFor(ctx: Ctx, s: StudentRow): StudentLedger {
       requestedAt: w.requested_at,
     }));
   const open = openTerm(ctx);
+  const school = ctx.db.one<{ name: string; paybill: string }>(
+    'SELECT name, paybill FROM school WHERE id = 1',
+  ) ?? { name: 'School', paybill: '' };
   return {
+    school,
     student: {
       id: s.id,
       admission: s.admission_no,
@@ -299,6 +316,8 @@ export function ledgerFor(ctx: Ctx, s: StudentRow): StudentLedger {
       firstName: s.anonymised ? 'Student' : s.first_name,
       className: cls,
       boarding: s.boarding === 1,
+      status: s.status,
+      anonymised: s.anonymised === 1,
       transport: s.transport === 1,
     },
     lines,

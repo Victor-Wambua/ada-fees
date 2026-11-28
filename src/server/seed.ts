@@ -6,6 +6,7 @@ import { invoiceTerm } from './services/invoicing.ts';
 import { recordPayment } from './services/payments.ts';
 import * as setup from './services/setup.ts';
 import { decideWaiver, requestWaiver } from './services/waivers.ts';
+import { DEMO_ACCOUNTS, DEMO_FAMILY } from '../shared/demoAccounts.ts';
 import { SAMPLE_KNOWN_PROMPT_RECEIPT } from '../shared/sampleStatement.ts';
 import {
   addDays,
@@ -20,15 +21,6 @@ import {
  * Term 1 invoiced, paid over weeks, a bursary approved and the term closed with arrears carried forward; Term 2
  * invoiced and part-paid up to today; Term 3 waiting. Every name, number and receipt is made up. Same seed, same school.
  */
-export const DEMO_ACCOUNTS = [
-  { username: 'bursar', displayName: 'Grace W. (bursar)', role: 'bursar', pin: '482913' },
-  { username: 'approver', displayName: 'Peter O. (deputy head)', role: 'approver', pin: '735201' },
-  { username: 'treasurer', displayName: 'Amina H. (board treasurer)', role: 'viewer', pin: '190846' },
-] as const;
-
-/** A sample family: two children under one guardian, so the sibling split can be tried. */
-export const DEMO_FAMILY = { admission: '1034', phone: '0700000007', siblingAdmission: '1058' } as const;
-
 const FIRST = [
   'Wanjiru',
   'Otieno',
@@ -364,6 +356,16 @@ export async function seedDemo(ctx: Ctx, clock: TimeControl): Promise<void> {
       );
     },
   });
+  // A few payments today, so the overview has something to show for the day.
+  const dayStart = startOfNairobiDate(nairobiDate(realNow));
+  const today = Math.max(dayStart + 120_000, realNow - 3 * 3_600_000);
+  for (const [adm, amount, channel] of [
+    ['1030', 3500, 'prompt'],
+    ['1049', 2000, 'prompt'],
+    ['1062', 6000, 'paybill'],
+  ] as const) {
+    pay(byAdmission(adm), amount, today, channel);
+  }
   // One request waiting for the approver, so the approval screen is not empty on first open.
   events.push({
     at: realNow - 2 * 3_600_000,
