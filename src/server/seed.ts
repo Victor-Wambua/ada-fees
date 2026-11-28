@@ -113,6 +113,9 @@ interface Event {
   run: () => void | Promise<void>;
 }
 
+/** Lets the browser paint and answer a tap between slices of the seed, so starting up never freezes the page. */
+const yieldToMain = (): Promise<void> => new Promise((resolve) => setTimeout(resolve, 0));
+
 const DAY = 86_400_000;
 const WEEK = 7 * DAY;
 
@@ -306,9 +309,10 @@ export async function seedDemo(ctx: Ctx, clock: TimeControl): Promise<void> {
   });
   events.push({ at: t1Close, run: () => void closeTerm(ctx, approver, term1) });
   events.sort((a, b) => a.at - b.at);
-  for (const e of events) {
+  for (const [i, e] of events.entries()) {
     clock.travelTo(e.at);
     await e.run();
+    if (i % 6 === 5) await yieldToMain();
   }
 
   // ---- Term 2: invoiced five weeks ago, part-paid to today ------------------------------------------------------------
@@ -386,9 +390,10 @@ export async function seedDemo(ctx: Ctx, clock: TimeControl): Promise<void> {
     },
   });
   events.sort((a, b) => a.at - b.at);
-  for (const e of events) {
+  for (const [i, e] of events.entries()) {
     clock.travelTo(Math.min(e.at, realNow - 60_000));
     await e.run();
+    if (i % 6 === 5) await yieldToMain();
   }
   clock.travelTo(realNow);
 }

@@ -38,9 +38,11 @@ const memoryStore = (): BlobStore => {
 };
 
 export async function startRuntime(opts: RuntimeOptions): Promise<Runtime> {
+  performance.mark('ada:start');
   const t0 = performance.now();
   const SQL = await initSqlJs({ locateFile: () => wasmUrl });
   const t1 = performance.now();
+  performance.mark('ada:engine-ready');
 
   let store: BlobStore = opts.store ?? (typeof indexedDB === 'undefined' ? memoryStore() : indexedDbStore());
   let stored: Uint8Array | null = null;
@@ -72,6 +74,7 @@ export async function startRuntime(opts: RuntimeOptions): Promise<Runtime> {
   const { ctx, app } = createServer({ db: live, clock, cookieMode: 'bridge' });
   if (fresh) await seedDemo(ctx, clock);
   const t3 = performance.now();
+  performance.mark('ada:seeded');
 
   const saver = new Persister(store, () => live.export(), opts.onStatus);
   persister = saver;

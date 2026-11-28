@@ -108,7 +108,9 @@ function Routes() {
   else if ((p = first('/pay/receipt/:n'))) el = <ParentReceipt n={p.n as string} />;
   else if ((p = first('/pay/statement/:id'))) el = <ParentStatement id={p.id as string} />;
   else el = <NotFound />;
-  const needsRuntime = path.startsWith('/office') || path.startsWith('/pay');
+  // The two sign-in forms are plain pages: they draw at once and start the runtime in the background.
+  const needsRuntime =
+    (path.startsWith('/office') || path.startsWith('/pay')) && path !== '/office/signin' && path !== '/pay';
   return (
     <Suspense
       fallback={

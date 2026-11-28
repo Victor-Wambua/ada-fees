@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { DEMO_ACCOUNTS } from '../../shared/demoAccounts.ts';
 import { Link, navigate, useLocation, usePageTitle } from '../router.tsx';
-import { warmRuntime } from '../runtimeHost.ts';
+import { runtimeOrMessage, useStartRuntime, warmRuntime } from '../runtimeHost.ts';
 import { staffSignIn, useSession } from '../session.ts';
 import { S } from '../strings.ts';
 import { Alert, fieldErrors, focusFirstInvalid, FormError, H1, TextField, useAnnounce } from '../ui.tsx';
@@ -153,6 +153,7 @@ export function StaffSignIn() {
   usePageTitle(S.signin.staffTitle, path);
   const session = useSession();
   const announce = useAnnounce();
+  useStartRuntime();
   const [username, setUsername] = useState('');
   const [pin, setPin] = useState('');
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -174,6 +175,12 @@ export function StaffSignIn() {
     }
     setBusy(true);
     try {
+      const unavailable = await runtimeOrMessage();
+      if (unavailable) {
+        setForm(unavailable);
+        announce.alert(unavailable);
+        return;
+      }
       await staffSignIn(username, pin);
       navigate(query.get('next') || '/office');
     } catch (err) {

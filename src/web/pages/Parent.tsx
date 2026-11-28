@@ -8,6 +8,7 @@ import { Page } from '../components/Frame.tsx';
 import { ReceiptSheet, StatementSheet } from '../components/Sheets.tsx';
 import { kes, receiptNo, testReceiptNo } from '../format.ts';
 import { Link, navigate, useLocation, usePageTitle } from '../router.tsx';
+import { runtimeOrMessage, useStartRuntime } from '../runtimeHost.ts';
 import { guardianSignIn, guardianSignOut, useSession } from '../session.ts';
 import { S } from '../strings.ts';
 import {
@@ -43,6 +44,7 @@ export function ParentSignIn() {
   usePageTitle(S.parent.title, path);
   const session = useSession();
   const announce = useAnnounce();
+  useStartRuntime();
   const [admission, setAdmission] = useState('');
   const [phone, setPhone] = useState('');
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -68,6 +70,12 @@ export function ParentSignIn() {
     }
     setBusy(true);
     try {
+      const unavailable = await runtimeOrMessage();
+      if (unavailable) {
+        setForm(unavailable);
+        announce.alert(unavailable);
+        return;
+      }
       sessionPhone = phone;
       await guardianSignIn(admission, phone);
       navigate('/pay/balance');

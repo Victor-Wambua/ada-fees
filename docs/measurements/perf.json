@@ -1,0 +1,44 @@
+{
+  "base": "http://127.0.0.1:4817",
+  "profile": "mobile 412x823, CPU 4x, Slow 4G (1.6 Mbit/s, 150 ms), cache disabled",
+  "out": {
+    "landing": {
+      "runs": 3,
+      "totalGz": 92247,
+      "jsGz": 86862,
+      "shellJsGz": 86862,
+      "wasmGz": 0,
+      "requests": 4,
+      "hosts": [
+        "127.0.0.1:4817"
+      ],
+      "lcp": 884,
+      "cls": 0,
+      "ready": 886,
+      "signedIn": 0,
+      "inp": 0,
+      "marks": {}
+    },
+    "office": {
+      "runs": 3,
+      "totalGz": 499213,
+      "jsGz": 157160,
+      "shellJsGz": 86862,
+      "wasmGz": 336401,
+      "requests": 11,
+      "hosts": [
+        "127.0.0.1:4817"
+      ],
+      "lcp": 884,
+      "cls": 0,
+      "ready": 894,
+      "signedIn": 4796,
+      "inp": 48,
+      "marks": {
+        "ada:start": 1389,
+        "ada:engine-ready": 3174,
+        "ada:seeded": 4282
+      }
+    }
+  }
+}

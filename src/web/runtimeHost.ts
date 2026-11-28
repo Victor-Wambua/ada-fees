@@ -1,4 +1,4 @@
-import { useSyncExternalStore } from 'react';
+import { useEffect, useSyncExternalStore } from 'react';
 import { BASE } from './api.ts';
 import { acquireDatabaseLock } from './runtime/lock.ts';
 import { indexedDbStore, type SaveStatus } from './runtime/persistence.ts';
@@ -94,4 +94,21 @@ export function warmRuntime(): void {
   if (warmed) return;
   warmed = true;
   void import('./runtime/start.ts');
+}
+
+/** Starts the runtime in the background while a page that does not need it yet (a sign-in form) is on screen. */
+export function useStartRuntime(): void {
+  useEffect(() => {
+    void ensureRuntime();
+  }, []);
+}
+
+/** Waits for the runtime. Resolves to a plain message when it cannot be had (another tab holds it, or it failed). */
+export async function runtimeOrMessage(): Promise<string | null> {
+  await ensureRuntime();
+  const s = state;
+  if (s.kind === 'ready') return null;
+  if (s.kind === 'busy' || s.kind === 'lost')
+    return 'The demo is open in another tab of this browser. Use that tab, or reload this one and choose Use this tab.';
+  return 'The demo could not start in this browser. It needs a recent browser with WebAssembly.';
 }
