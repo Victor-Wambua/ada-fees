@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import './guard.ts';
 import initSqlJs from 'sql.js';
 import { createServer } from '../src/server/bootstrap.ts';
 import type { Actor, Ctx, Config } from '../src/server/context.ts';
@@ -18,17 +19,6 @@ import { createUser } from '../src/server/services/auth.ts';
 import * as setup from '../src/server/services/setup.ts';
 import { invoiceTerm } from '../src/server/services/invoicing.ts';
 import { ManualClock } from '../src/shared/time.ts';
-
-/**
- * No test may reach a live gateway. Any network call that is not injected fails loudly, and the two gateway
- * hosts are named so the failure says why.
- */
-const realFetch = globalThis.fetch;
-globalThis.fetch = (async (input: RequestInfo | URL) => {
-  const url = String(input instanceof Request ? input.url : input);
-  throw new Error(`Tests must not use the network: ${url}`);
-}) as typeof fetch;
-export const _realFetchForNothing = realFetch;
 
 export const DRIVER = process.env.ADA_TEST_DB === 'sqljs' ? 'sqljs' : 'node';
 const SQL = await initSqlJs();

@@ -11,6 +11,7 @@ import {
   requireStudent,
   requireTerm,
   type StudentRow,
+  type TermRow,
 } from '../queries.ts';
 import type { ReceiptSnapshot } from './payments.ts';
 
@@ -579,10 +580,18 @@ export function listPayments(ctx: Ctx, actor: Actor, limit = 100) {
     }));
 }
 
-export function listStructure(ctx: Ctx, actor: Actor) {
+export interface Structure {
+  terms: TermRow[];
+  classes: { id: number; name: string; level: number }[];
+  heads: { id: number; code: string; name: string; priority: number; applies_to: string; system: number }[];
+  fees: { id: number; term_id: number; class_id: number; fee_head_id: number; amount: number }[];
+  school: { name: string; paybill: string } | null;
+}
+
+export function listStructure(ctx: Ctx, actor: Actor): Structure {
   requireStaff(actor, READ);
   return {
-    terms: ctx.db.all('SELECT * FROM terms ORDER BY seq'),
+    terms: ctx.db.all<TermRow>('SELECT * FROM terms ORDER BY seq'),
     classes: ctx.db.all('SELECT * FROM classes ORDER BY level'),
     heads: ctx.db.all('SELECT * FROM fee_heads ORDER BY system, priority, id'),
     fees: ctx.db.all('SELECT * FROM fee_structures'),
