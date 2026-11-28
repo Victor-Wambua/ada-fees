@@ -1,8 +1,12 @@
 import { officeSignIn } from './support/app.ts';
 import { expect, test } from './support/fixtures.ts';
 
+const SAFARI_TAB =
+  'Safari moves Tab between form controls only, unless full keyboard access is on; the engine build follows that, so Tab to links and buttons cannot be tested in WebKit';
+
 test.describe('keyboard only', () => {
-  test('the skip link is the first stop and moves focus to the content', async ({ page }) => {
+  test('the skip link is the first stop and moves focus to the content', async ({ page, browserName }) => {
+    test.skip(browserName === 'webkit', SAFARI_TAB);
     await page.goto('/#/');
     await page.waitForSelector('#page-title');
     await page.keyboard.press('Tab');
@@ -37,7 +41,9 @@ test.describe('keyboard only', () => {
 
   test('the office is operable by keyboard: sign in, menu, and a dialog that traps focus, closes on Escape and gives focus back', async ({
     page,
+    browserName,
   }) => {
+    test.skip(browserName === 'webkit', SAFARI_TAB);
     await page.goto('/#/office/signin');
     await page.waitForSelector('#page-title');
     await page.getByLabel('Username').focus();
@@ -72,7 +78,9 @@ test.describe('keyboard only', () => {
 
   test('no keyboard trap: Tab always reaches the end of the page and every stop shows a focus ring', async ({
     page,
+    browserName,
   }) => {
+    test.skip(browserName === 'webkit', SAFARI_TAB);
     await officeSignIn(page, 'bursar', '/office/students');
     await page.waitForSelector('#page-title');
     const seen = new Set<string>();

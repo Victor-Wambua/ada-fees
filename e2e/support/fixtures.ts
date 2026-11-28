@@ -15,7 +15,10 @@ export const test = base.extend<{ gw: FakeGateways }>({
     const problems: string[] = [];
     page.on('console', (m) => {
       // The one expected failure: a documented gateway call a test deliberately cuts off.
-      if (m.type() === 'error' && !(gw.everDown && /net::ERR_FAILED/.test(m.text())))
+      if (
+        m.type() === 'error' &&
+        !(gw.everDown && /net::ERR_FAILED|Cross-Origin Request Blocked/.test(m.text()))
+      )
         problems.push(`console error: ${m.text()}`);
     });
     page.on('pageerror', (e) => problems.push(`page error: ${e.message}`));

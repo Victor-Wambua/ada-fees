@@ -12,6 +12,7 @@ function pageSizeMm(pdf: Buffer): { w: number; h: number } {
 mkdirSync('docs/screenshots/print', { recursive: true });
 
 test.describe('print layouts', () => {
+  test.skip(({ browserName }) => browserName !== 'chromium', 'page.pdf() exists only in Chromium');
   test('a receipt prints on A5 with nothing but the receipt', async ({ page }) => {
     await officeSignIn(page, 'bursar', '/office/payments');
     await page

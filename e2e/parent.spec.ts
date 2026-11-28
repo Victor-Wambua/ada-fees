@@ -97,7 +97,12 @@ test.describe('a parent pays by prompt', () => {
     await parentSignIn(page);
     gw.down = true;
     await page.getByRole('button', { name: 'Send the prompt' }).click();
-    await expect(page.locator('main').getByText(/could not reach the payment gateway/i).first()).toBeVisible();
+    await expect(
+      page
+        .locator('main')
+        .getByText(/could not reach the payment gateway/i)
+        .first(),
+    ).toBeVisible();
     await expect(page.getByRole('button', { name: 'Send the prompt' })).toBeVisible();
   });
 
@@ -107,7 +112,10 @@ test.describe('a parent pays by prompt', () => {
     await page.getByLabel('Your phone number').fill('0700 000 999');
     await page.getByRole('button', { name: 'Show the balance' }).click();
     await expect(
-      page.getByRole('alert').filter({ hasText: 'could not match that admission number and phone number' }),
+      page
+        .locator('main')
+        .getByRole('alert')
+        .filter({ hasText: 'could not match that admission number and phone number' }),
     ).toBeVisible();
     await page.getByLabel('Your phone number').fill('abc');
     await page.getByRole('button', { name: 'Show the balance' }).click();

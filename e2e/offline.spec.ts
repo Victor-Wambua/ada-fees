@@ -4,6 +4,10 @@ import { expect, test } from './support/fixtures.ts';
 test.use({ serviceWorkers: 'allow' });
 
 test.describe('offline', () => {
+  test.skip(
+    ({ browserName }) => browserName === 'firefox',
+    "Playwright's offline mode does not reach a service-worker-served reload in Firefox",
+  );
   test('after one visit the app opens, signs in and works with no network', async ({ page, context }) => {
     await page.goto('/#/');
     await page.waitForSelector('#page-title');
