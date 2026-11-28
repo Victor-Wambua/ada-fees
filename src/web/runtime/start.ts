@@ -91,6 +91,7 @@ export async function startRuntime(opts: RuntimeOptions): Promise<Runtime> {
     persister: saver,
     jar,
     async reset() {
+      await saver.stop();
       try {
         await store.clear();
       } catch {

@@ -74,6 +74,7 @@ export class Persister {
   private timer: ReturnType<typeof setTimeout> | null = null;
   private running: Promise<void> | null = null;
   private dirty = false;
+  private stopped = false;
   private readonly store: BlobStore;
   private readonly read: () => Uint8Array;
   private readonly delayMs: number;
@@ -93,13 +94,24 @@ export class Persister {
 
   /** Call after any change. */
   touch(): void {
+    if (this.stopped) return;
     this.dirty = true;
     if (this.status === 'saved') this.set('unsaved');
     if (this.timer === null) this.timer = setTimeout(() => void this.flush(), this.delayMs);
   }
 
   /** Writes now (also on hiding the page, so a close right after a change is not lost). */
+  /** Ends all saving (used by Reset, so a late save cannot bring back what was just deleted). */
+  async stop(): Promise<void> {
+    this.stopped = true;
+    this.dirty = false;
+    if (this.timer !== null) clearTimeout(this.timer);
+    this.timer = null;
+    if (this.running) await this.running;
+  }
+
   async flush(): Promise<void> {
+    if (this.stopped) return;
     if (this.timer !== null) {
       clearTimeout(this.timer);
       this.timer = null;

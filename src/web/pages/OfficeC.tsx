@@ -44,6 +44,13 @@ export function Terms() {
   const [busy, setBusy] = useState(false);
   const summaryRef = useRef<HTMLHeadingElement>(null);
 
+  // The closing dialog hands focus back to the button that opened it; once it has, move focus to the new summary.
+  useEffect(() => {
+    if (!summary) return;
+    const t = setTimeout(() => summaryRef.current?.focus(), 80);
+    return () => clearTimeout(t);
+  }, [summary]);
+
   const open = structure.data?.terms.find((t) => t.status === 'open');
   const next = open ? structure.data?.terms.find((t) => t.seq > open.seq) : undefined;
 
@@ -78,7 +85,6 @@ export function Terms() {
       announce.say(S.terms.summaryOf(r.termName));
       structure.reload();
       dash.reload();
-      setTimeout(() => summaryRef.current?.focus(), 0);
     } catch (e) {
       setError(fieldErrors(e).form || S.errors.generic);
     } finally {
