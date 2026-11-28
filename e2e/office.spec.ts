@@ -5,8 +5,8 @@ test.describe('the bursar and the approver', () => {
   test('the overview shows who owes, and says the books agree', async ({ page }) => {
     await officeSignIn(page, 'bursar');
     await expect(page.getByRole('heading', { level: 1, name: 'Overview' })).toBeVisible();
-    await expect(page.getByText('Still owed this term')).toBeVisible();
-    await expect(page.getByText('Balanced')).toBeVisible();
+    await expect(page.locator('main').getByText('Still owed this term')).toBeVisible();
+    await expect(page.locator('main').getByText('Balanced')).toBeVisible();
     await expect(
       page.getByRole('table', { name: /Billed, paid and still owed for each class/ }),
     ).toBeVisible();
@@ -58,7 +58,9 @@ test.describe('the bursar and the approver', () => {
     await page.getByLabel('Amount (KES)').fill('2,000');
     await page.getByLabel('Reason').fill('Board bursary, one term');
     await page.getByRole('button', { name: 'Send for approval' }).click();
-    await expect(page.getByText('Sent for approval. Nothing changes until it is approved.')).toBeVisible();
+    await expect(
+      page.locator('main').getByText('Sent for approval. Nothing changes until it is approved.'),
+    ).toBeVisible();
     await expect(page.locator('dl.figures').first().locator('dd').first()).toHaveText(before);
 
     await officeSignOut(page);
@@ -90,8 +92,8 @@ test.describe('the bursar and the approver', () => {
     const dialog = page.getByRole('dialog', { name: 'Void this receipt' });
     await dialog.getByLabel('Why is it being voided?').fill('Entered on the wrong child');
     await dialog.getByRole('button', { name: 'Void the receipt' }).click();
-    await expect(page.getByText('Void', { exact: true }).first()).toBeVisible();
-    await expect(page.getByText(/Voided on /)).toBeVisible();
+    await expect(page.locator('main').getByText('Void', { exact: true }).first()).toBeVisible();
+    await expect(page.locator('main').getByText(/Voided on /)).toBeVisible();
     await expect(page.getByRole('heading', { level: 1, name: 'Fee receipt' })).toBeVisible();
     expect(number).toMatch(/^R-\d{6}$/);
   });
@@ -106,7 +108,7 @@ test.describe('the bursar and the approver', () => {
     await expect(dialog).toContainText('is still owed and will be carried forward');
     await dialog.getByRole('button', { name: 'Close the term' }).click();
     await expect(page.getByRole('heading', { name: 'Term 2: closing summary' })).toBeFocused();
-    await expect(page.getByText('Term 3 is now open.')).toBeVisible();
+    await expect(page.locator('main').getByText('Term 3 is now open.')).toBeVisible();
     await expect(page.getByRole('row').filter({ hasText: 'Term 3' })).toContainText('Open');
     await expect(page.getByRole('row').filter({ hasText: 'Term 2' })).toContainText('Closed');
     await page
@@ -131,10 +133,13 @@ test.describe('the bursar and the approver', () => {
 
   test('reminder drafts are text to read: nothing is sent', async ({ page }) => {
     await officeSignIn(page, 'bursar', '/office/reminders');
-    await expect(page.getByText('Ada Fees sends nothing')).toBeVisible();
-    await expect(page.getByText('Not sent').first()).toBeVisible();
+    await expect(page.locator('main').getByText('Ada Fees sends nothing')).toBeVisible();
+    await expect(page.locator('main').getByText('Not sent').first()).toBeVisible();
     await expect(
-      page.getByText(/contact the school office so we can check it with you/).first(),
+      page
+        .locator('main')
+        .getByText(/contact the school office so we can check it with you/)
+        .first(),
     ).toBeVisible();
   });
 
@@ -143,10 +148,10 @@ test.describe('the bursar and the approver', () => {
     const box = page.getByLabel('Pay order: Activities');
     await box.fill('0');
     await box.locator('xpath=ancestor::td').getByRole('button', { name: 'Save order' }).click();
-    await expect(page.getByText('Priority is a number from 1 to 99')).toBeVisible();
+    await expect(page.locator('main').getByText('Priority is a number from 1 to 99')).toBeVisible();
     await box.fill('3');
     await box.locator('xpath=ancestor::td').getByRole('button', { name: 'Save order' }).click();
-    await expect(page.getByText('Priority is a number from 1 to 99')).toHaveCount(0);
+    await expect(page.locator('main').getByText('Priority is a number from 1 to 99')).toHaveCount(0);
   });
 
   test('a student with a guardian can be added, and an admission number cannot repeat', async ({ page }) => {
@@ -157,12 +162,12 @@ test.describe('the bursar and the approver', () => {
     await page.getByLabel('Guardian’s name').fill('Guardian Sample');
     await page.getByLabel('Guardian’s phone').fill('0711 555 000');
     await page.getByRole('button', { name: 'Add student' }).click();
-    await expect(page.getByText('Student 2001 added')).toBeVisible();
+    await expect(page.locator('main').getByText('Student 2001 added')).toBeVisible();
     await page.getByLabel('Admission number').fill('2001');
     await page.getByLabel('First name').fill('Again');
     await page.getByLabel('Last name').fill('Sample');
     await page.getByRole('button', { name: 'Add student' }).click();
-    await expect(page.getByText('That admission number is already in use.')).toBeVisible();
+    await expect(page.locator('main').getByText('That admission number is already in use.')).toBeVisible();
     await expect(page.getByLabel('Admission number')).toBeFocused();
   });
 
@@ -189,7 +194,7 @@ test.describe('the bursar and the approver', () => {
     ]);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await officeSignIn(page, 'bursar', '/office/check');
-    await expect(page.getByText('Nothing to check.')).toBeVisible();
+    await expect(page.locator('main').getByText('Nothing to check.')).toBeVisible();
   });
 
   test('a session that has ended sends you to sign in, with a plain message', async ({ page }) => {

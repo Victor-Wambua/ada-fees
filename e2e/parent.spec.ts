@@ -9,7 +9,9 @@ test.describe('a parent pays by prompt', () => {
     await page.getByRole('button', { name: 'Send the prompt' }).click();
 
     await expect(page.getByRole('heading', { name: 'Check your phone' })).toBeVisible();
-    await expect(page.getByText('Nothing is counted as paid until M-Pesa confirms it')).toBeVisible();
+    await expect(
+      page.locator('main').getByText('Nothing is counted as paid until M-Pesa confirms it'),
+    ).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Payment received' })).toBeVisible();
     await expect(page.getByRole('link', { name: /Open receipt R-\d{6}/ })).toBeVisible();
 
@@ -27,7 +29,7 @@ test.describe('a parent pays by prompt', () => {
 
     await page.getByRole('link', { name: /Open receipt/ }).click();
     await expect(page.getByRole('heading', { name: 'Fee receipt' })).toBeVisible();
-    await expect(page.getByText('KES 1,000').first()).toBeVisible();
+    await expect(page.locator('main').getByText('KES 1,000').first()).toBeVisible();
   });
 
   test('an amount over the mock gateway limit is explained next to the field, and the offline simulator takes it', async ({
@@ -37,7 +39,7 @@ test.describe('a parent pays by prompt', () => {
     await parentSignIn(page);
     await page.getByLabel('Amount to pay (KES)').fill('3,500');
     await page.getByRole('button', { name: 'Send the prompt' }).click();
-    await expect(page.getByText(/takes up to KES 1,000 for one prompt/)).toBeVisible();
+    await expect(page.locator('main').getByText(/takes up to KES 1,000 for one prompt/)).toBeVisible();
     await expect(page.getByLabel('Amount to pay (KES)')).toBeFocused();
     expect(gw.calls).toHaveLength(0);
 
@@ -55,7 +57,7 @@ test.describe('a parent pays by prompt', () => {
     const boxes = page.getByLabel(/^Amount for /);
     await boxes.nth(0).fill('2000');
     await boxes.nth(1).fill('1500');
-    await expect(page.getByText('KES 3,500').first()).toBeVisible();
+    await expect(page.locator('main').getByText('KES 3,500').first()).toBeVisible();
     await page.getByRole('button', { name: 'Send the prompt' }).click();
     await expect(page.getByRole('heading', { name: 'Payment received' })).toBeVisible({ timeout: 30_000 });
     await page.getByRole('link', { name: /Open receipt/ }).click();
@@ -67,7 +69,9 @@ test.describe('a parent pays by prompt', () => {
     await page.getByLabel('What should the demo phone do?').selectOption('cancelled_by_user');
     await page.getByRole('button', { name: 'Send the prompt' }).click();
     await expect(page.getByRole('heading', { name: 'The prompt was cancelled' })).toBeVisible();
-    await expect(page.getByText('Nothing was charged and nothing was added to the balance')).toBeVisible();
+    await expect(
+      page.locator('main').getByText('Nothing was charged and nothing was added to the balance'),
+    ).toBeVisible();
     await page.getByRole('button', { name: 'Try again' }).click();
     await expect(page.getByRole('button', { name: 'Send the prompt' })).toBeVisible();
   });
@@ -77,7 +81,7 @@ test.describe('a parent pays by prompt', () => {
     await page.getByLabel('What should the demo phone do?').selectOption('callback_then_query_disagree');
     await page.getByRole('button', { name: 'Send the prompt' }).click();
     await expect(page.getByRole('heading', { name: 'The school will check this payment' })).toBeVisible();
-    await expect(page.getByText('Nothing has been added to the balance yet')).toBeVisible();
+    await expect(page.locator('main').getByText('Nothing has been added to the balance yet')).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Payment received' })).toHaveCount(0);
   });
 
@@ -119,7 +123,7 @@ test.describe('a parent pays by prompt', () => {
     ).toBeVisible();
     await page.getByLabel('Your phone number').fill('abc');
     await page.getByRole('button', { name: 'Show the balance' }).click();
-    await expect(page.getByText('Enter a Kenyan mobile number')).toBeVisible();
+    await expect(page.locator('main').getByText('Enter a Kenyan mobile number')).toBeVisible();
     await expect(page.getByLabel('Your phone number')).toBeFocused();
   });
 });
@@ -133,21 +137,25 @@ test.describe('the Safaricom sandbox option', () => {
     await page.getByLabel('Safaricom sandbox (real prompt)').check();
     await expect(page.getByLabel('Phone to send the prompt to')).toHaveValue('');
     await expect(
-      page.getByText('This sends a real prompt to the phone number you enter. Use only your own number.'),
+      page
+        .locator('main')
+        .getByText('This sends a real prompt to the phone number you enter. Use only your own number.'),
     ).toBeVisible();
     await expect(
-      page.getByText('we have not checked whether approving a sandbox prompt debits a real wallet'),
+      page
+        .locator('main')
+        .getByText('we have not checked whether approving a sandbox prompt debits a real wallet'),
     ).toBeVisible();
     await page.getByLabel('Phone to send the prompt to').fill('0711 222 333');
 
     await page.getByRole('button', { name: 'Send a KES 1 test prompt' }).click();
-    await expect(page.getByText('Tick the box to send a sandbox prompt.')).toBeVisible();
+    await expect(page.locator('main').getByText('Tick the box to send a sandbox prompt.')).toBeVisible();
     expect(gw.callsTo(SANDBOX_HOST), 'nothing is sent before the box is ticked').toHaveLength(0);
 
     await page.getByLabel(/I understand this sends a real prompt/).check();
     await page.getByRole('button', { name: 'Send a KES 1 test prompt' }).click();
     await expect(page.getByRole('heading', { name: 'Sandbox test succeeded' })).toBeVisible();
-    await expect(page.getByText(/Test receipt T-000001/)).toBeVisible();
+    await expect(page.locator('main').getByText(/Test receipt T-000001/)).toBeVisible();
     const sent = gw.callsTo(SANDBOX_HOST).find((c) => c.method === 'POST');
     expect(sent?.body).toMatchObject({ amount: 1, phone: '254711222333' });
     expect(sent?.body).not.toHaveProperty('scenario');
