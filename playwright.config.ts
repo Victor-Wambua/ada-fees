@@ -20,7 +20,12 @@ export default defineConfig({
   },
   projects: [
     { name: 'chromium' },
-    ...(process.env.ADA_ALL_ENGINES ? [{ name: 'firefox', use: { browserName: 'firefox' as const, launchOptions: {} } }, { name: 'webkit', use: { browserName: 'webkit' as const, launchOptions: {} } }] : []),
+    ...(process.env.ADA_ALL_ENGINES
+      ? [
+          { name: 'firefox', use: { browserName: 'firefox' as const, launchOptions: {} } },
+          { name: 'webkit', use: { browserName: 'webkit' as const, launchOptions: {} } },
+        ]
+      : []),
   ],
   webServer: {
     command: `npm run build && npx vite preview --port ${port} --strictPort --host 127.0.0.1`,

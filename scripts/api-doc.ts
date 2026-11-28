@@ -37,9 +37,12 @@ async function call(
     ...(body === undefined ? {} : { body: JSON.stringify(body) }),
   });
   const set = res.headers.get('x-ada-set-cookie');
-  if (set)
-    for (const c of JSON.parse(`[${set}]`) as { name: string; value: string; maxAge: number }[])
-      c.maxAge === 0 ? jar.delete(c.name) : jar.set(c.name, c.value);
+  if (set) {
+    for (const c of JSON.parse(`[${set}]`) as { name: string; value: string; maxAge: number }[]) {
+      if (c.maxAge === 0) jar.delete(c.name);
+      else jar.set(c.name, c.value);
+    }
+  }
   return { status: res.status, json: await res.json().catch(() => null) };
 }
 

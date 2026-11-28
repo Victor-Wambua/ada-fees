@@ -20,34 +20,34 @@ Nairobi `YYYY-MM-DD`; amounts are whole shillings (integers).
 
 Roles: **B** bursar, **A** approver, **V** viewer (read only). Guardian endpoints use a separate guardian session.
 
-| Method and path | Who | What |
-|---|---|---|
-| `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/auth/session` | all staff | Sign in with username and six-digit PIN |
-| `GET /api/dashboard`, `GET /api/counts` | B A V | Figures, by class, top arrears, channel mix, ledger check |
-| `GET /api/structure` | B A V | Terms, classes, fee heads, fee structure |
-| `GET /api/students`, `GET /api/students/:id` | B A V | List (filters: `q`, `classId`, `owing`) and one child's ledger |
-| `GET /api/payments`, `GET /api/receipts/:n` | B A V | Payments and one receipt |
-| `GET /api/exceptions`, `GET /api/imports`, `GET /api/imports/:id/rows` | B A V | Items to check and past imports |
-| `GET /api/waivers` | B A V | Bursary and waiver requests |
-| `GET /api/reports/class/:classId` (`/csv`) | B A V | Class balance report; `?term=` |
-| `GET /api/terms/:id/summary` | B A V | Closing summary of a closed term |
-| `GET /api/reminders` | B A | SMS reminder drafts (nothing is sent) |
-| `GET /api/audit`, `GET /api/students/:id/export` | A | Activity log; everything held about a child |
-| `GET /api/ledger/verify` | B A V | Re-derives the books and compares |
-| `POST /api/terms`, `POST /api/classes`, `POST /api/fee-heads`, `PUT /api/fee-heads/:id/priority`, `PUT /api/fees` | B | Set-up |
-| `POST /api/students`, `POST /api/guardians`, `POST /api/students/:id/left` | B | Students and guardians |
-| `POST /api/terms/:id/invoice` | B | Invoice the open term (idempotent) |
-| `POST /api/imports` | B | Import a statement CSV |
-| `POST /api/exceptions/:id/resolve`, `/park`, `/dismiss` | B | Deal with an item |
-| `POST /api/waivers` | B | Request a bursary or waiver |
-| `POST /api/waivers/:id/decision` | A | Approve or reject (not your own request) |
-| `POST /api/receipts/:n/void` | A | Void a receipt (a new entry; reason required) |
-| `POST /api/terms/:id/close` | A | Close the term |
-| `POST /api/guardians/:id/erase`, `POST /api/students/:id/anonymise` | A | Privacy tools |
-| `POST /api/guardian/login`, `POST /api/guardian/logout`, `GET /api/guardian/session` | guardian | Admission number and phone |
-| `GET /api/guardian/overview` | guardian | Own children's ledgers |
-| `POST /api/guardian/payments`, `GET /api/guardian/payments`, `GET /api/guardian/payments/:id`, `POST /api/guardian/payments/:id/retry` | guardian | Start, list, poll and retry a prompt |
-| `GET /api/guardian/receipts/:n` | guardian | A receipt that touched one's own child |
+| Method and path                                                                                                                        | Who       | What                                                           |
+| -------------------------------------------------------------------------------------------------------------------------------------- | --------- | -------------------------------------------------------------- |
+| `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/auth/session`                                                               | all staff | Sign in with username and six-digit PIN                        |
+| `GET /api/dashboard`, `GET /api/counts`                                                                                                | B A V     | Figures, by class, top arrears, channel mix, ledger check      |
+| `GET /api/structure`                                                                                                                   | B A V     | Terms, classes, fee heads, fee structure                       |
+| `GET /api/students`, `GET /api/students/:id`                                                                                           | B A V     | List (filters: `q`, `classId`, `owing`) and one child's ledger |
+| `GET /api/payments`, `GET /api/receipts/:n`                                                                                            | B A V     | Payments and one receipt                                       |
+| `GET /api/exceptions`, `GET /api/imports`, `GET /api/imports/:id/rows`                                                                 | B A V     | Items to check and past imports                                |
+| `GET /api/waivers`                                                                                                                     | B A V     | Bursary and waiver requests                                    |
+| `GET /api/reports/class/:classId` (`/csv`)                                                                                             | B A V     | Class balance report; `?term=`                                 |
+| `GET /api/terms/:id/summary`                                                                                                           | B A V     | Closing summary of a closed term                               |
+| `GET /api/reminders`                                                                                                                   | B A       | SMS reminder drafts (nothing is sent)                          |
+| `GET /api/audit`, `GET /api/students/:id/export`                                                                                       | A         | Activity log; everything held about a child                    |
+| `GET /api/ledger/verify`                                                                                                               | B A V     | Re-derives the books and compares                              |
+| `POST /api/terms`, `POST /api/classes`, `POST /api/fee-heads`, `PUT /api/fee-heads/:id/priority`, `PUT /api/fees`                      | B         | Set-up                                                         |
+| `POST /api/students`, `POST /api/guardians`, `POST /api/students/:id/left`                                                             | B         | Students and guardians                                         |
+| `POST /api/terms/:id/invoice`                                                                                                          | B         | Invoice the open term (idempotent)                             |
+| `POST /api/imports`                                                                                                                    | B         | Import a statement CSV                                         |
+| `POST /api/exceptions/:id/resolve`, `/park`, `/dismiss`                                                                                | B         | Deal with an item                                              |
+| `POST /api/waivers`                                                                                                                    | B         | Request a bursary or waiver                                    |
+| `POST /api/waivers/:id/decision`                                                                                                       | A         | Approve or reject (not your own request)                       |
+| `POST /api/receipts/:n/void`                                                                                                           | A         | Void a receipt (a new entry; reason required)                  |
+| `POST /api/terms/:id/close`                                                                                                            | A         | Close the term                                                 |
+| `POST /api/guardians/:id/erase`, `POST /api/students/:id/anonymise`                                                                    | A         | Privacy tools                                                  |
+| `POST /api/guardian/login`, `POST /api/guardian/logout`, `GET /api/guardian/session`                                                   | guardian  | Admission number and phone                                     |
+| `GET /api/guardian/overview`                                                                                                           | guardian  | Own children's ledgers                                         |
+| `POST /api/guardian/payments`, `GET /api/guardian/payments`, `GET /api/guardian/payments/:id`, `POST /api/guardian/payments/:id/retry` | guardian  | Start, list, poll and retry a prompt                           |
+| `GET /api/guardian/receipts/:n`                                                                                                        | guardian  | A receipt that touched one's own child                         |
 
 Every role check happens inside the service that does the work, so calling an endpoint directly cannot skip it. The browser tests
 and `tests/rbac.test.ts` call every endpoint above as every role.

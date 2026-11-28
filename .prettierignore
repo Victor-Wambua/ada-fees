@@ -5,3 +5,4 @@ package-lock.json
 docs/screenshots
 docs/measurements
 public/sql-wasm.wasm
+dist-pages
