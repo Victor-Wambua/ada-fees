@@ -7,7 +7,7 @@ import {
   PUBLISHABLE_DEMO_KEY,
   SANDBOX_GATEWAY_URL,
 } from '../src/server/gateway/http.ts';
-import { GatewayError } from '../src/server/gateway/types.ts';
+import type { GatewayError } from '../src/server/gateway/types.ts';
 
 /**
  * Contract tests: the requests and responses are pinned to the shapes in the gateway's docs/API.md. The fetch is

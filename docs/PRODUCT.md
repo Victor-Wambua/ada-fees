@@ -21,12 +21,12 @@ teacher and board (they cannot trust the numbers), and the child (sent home, or 
 
 ## Users and context
 
-| Persona                           | Device and setting                                                                                                           | Connectivity               | Language                                | What they need                                                                          |
-| --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | -------------------------- | --------------------------------------- | --------------------------------------------------------------------------------------- |
-| Bursar or accounts clerk          | Shared desktop or laptop in a small office, sometimes a phone on the road                                                    | Unreliable; power cuts     | English; Kiswahili for parents          | Match payments to children, resolve exceptions, issue receipts, print balance reports   |
-| Approver (deputy head, treasurer) | Phone or laptop                                                                                                              | Patchy mobile data         | English                                 | Approve or reject bursaries, void a receipt, close a term, with a reason on record      |
-| Head teacher or board treasurer   | Phone, read only                                                                                                             | Mobile data, often limited | English                                 | One screen: collected, outstanding, who owes most, anything stuck                       |
-| Parent or guardian                | Own phone (often basic Android, sometimes shared with family), low data                                                      | Patchy; data is expensive  | English now, Kiswahili is a next step   | See the child's balance by fee head, pay by M-Pesa prompt, get a receipt without queueing |
+| Persona                           | Device and setting                                                        | Connectivity               | Language                              | What they need                                                                            |
+| --------------------------------- | ------------------------------------------------------------------------- | -------------------------- | ------------------------------------- | ----------------------------------------------------------------------------------------- |
+| Bursar or accounts clerk          | Shared desktop or laptop in a small office, sometimes a phone on the road | Unreliable; power cuts     | English; Kiswahili for parents        | Match payments to children, resolve exceptions, issue receipts, print balance reports     |
+| Approver (deputy head, treasurer) | Phone or laptop                                                           | Patchy mobile data         | English                               | Approve or reject bursaries, void a receipt, close a term, with a reason on record        |
+| Head teacher or board treasurer   | Phone, read only                                                          | Mobile data, often limited | English                               | One screen: collected, outstanding, who owes most, anything stuck                         |
+| Parent or guardian                | Own phone (often basic Android, sometimes shared with family), low data   | Patchy; data is expensive  | English now, Kiswahili is a next step | See the child's balance by fee head, pay by M-Pesa prompt, get a receipt without queueing |
 
 Situation of use: the paybill number is printed on the fee structure; parents pay from anywhere, any time. The
 bursar works office hours, imports the paybill statement (a CSV from the M-Pesa organisation portal) a few times a
@@ -93,16 +93,16 @@ reminder drafts (never sent), a mock gateway by default and an opt-in Safaricom 
 
 All are **unvalidated**. How to validate each with real users is listed.
 
-| #   | Assumption                                                                                                       | Validate by                                                                                          |
-| --- | ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| A1  | A bursar can export a paybill statement as CSV with a receipt number, time, amount and account number           | Ask three bursars for a real export (redacted) and compare columns; the importer accepts aliases     |
-| A2  | Most wrong admission numbers are one or two keystrokes away from a real one                                      | Count exceptions in a real term and classify the cause                                               |
-| A3  | Parents will enter the admission number and their own phone number to see a balance                              | Watch five parents do it on their own phones; measure drop-off at that step                          |
-| A4  | A guardian's phone number is a reasonable second factor for read access to a balance                             | Ask the school's data-protection lead; compare with how the school already discloses balances        |
-| A5  | One receipt per payment (listing each child it covered) is what parents and auditors expect                      | Show sample receipts to a parent and to a school auditor                                             |
-| A6  | Oldest-arrears-first with a configurable fee-head order matches school policy                                    | Ask the bursar for the written rule; the order is configuration, not code                            |
-| A7  | A school can accept "never auto-apply an uncertain match" even if it leaves more items for the bursar            | Compare the bursar's time with and without suggestions on a real statement                           |
-| A8  | The gateway's mock mode behaviour is a fair stand-in for the Daraja prompt flow                                  | Compare against the Safaricom sandbox (done in a small sample, see README); a school needs Go Live   |
+| #   | Assumption                                                                                            | Validate by                                                                                        |
+| --- | ----------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| A1  | A bursar can export a paybill statement as CSV with a receipt number, time, amount and account number | Ask three bursars for a real export (redacted) and compare columns; the importer accepts aliases   |
+| A2  | Most wrong admission numbers are one or two keystrokes away from a real one                           | Count exceptions in a real term and classify the cause                                             |
+| A3  | Parents will enter the admission number and their own phone number to see a balance                   | Watch five parents do it on their own phones; measure drop-off at that step                        |
+| A4  | A guardian's phone number is a reasonable second factor for read access to a balance                  | Ask the school's data-protection lead; compare with how the school already discloses balances      |
+| A5  | One receipt per payment (listing each child it covered) is what parents and auditors expect           | Show sample receipts to a parent and to a school auditor                                           |
+| A6  | Oldest-arrears-first with a configurable fee-head order matches school policy                         | Ask the bursar for the written rule; the order is configuration, not code                          |
+| A7  | A school can accept "never auto-apply an uncertain match" even if it leaves more items for the bursar | Compare the bursar's time with and without suggestions on a real statement                         |
+| A8  | The gateway's mock mode behaviour is a fair stand-in for the Daraja prompt flow                       | Compare against the Safaricom sandbox (done in a small sample, see README); a school needs Go Live |
 
 Risks: a school treats the demo as a finished product (mitigated by the banner and README); children's data is
 mishandled if someone deploys it as is (mitigated by the privacy notes below, by synthetic data only, and by

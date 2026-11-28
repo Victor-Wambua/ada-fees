@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 import { createSimulator, SCENARIOS } from '../src/server/gateway/simulator.ts';
-import { GatewayError } from '../src/server/gateway/types.ts';
+import type { GatewayError } from '../src/server/gateway/types.ts';
 import { ManualClock } from '../src/shared/time.ts';
 import { T0 } from './helpers.ts';
 

@@ -24,4 +24,9 @@ export default tseslint.config(
     files: ['scripts/**/*.ts', 'e2e/**/*.ts', 'tests/**/*.ts', 'playwright.config.ts', 'vite.config.ts'],
     rules: { 'no-console': 'off' },
   },
+  {
+    // Tests read untyped JSON replies; `any` keeps those assertions readable.
+    files: ['tests/**/*.ts', 'e2e/**/*.ts'],
+    rules: { '@typescript-eslint/no-explicit-any': 'off' },
+  },
 );

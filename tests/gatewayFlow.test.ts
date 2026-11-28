@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import { AppError } from '../src/shared/errors.ts';
+import type { AppError } from '../src/shared/errors.ts';
 import { ledgerIsSound, verifyLedger } from '../src/server/journal.ts';
 import { owedNow } from '../src/server/queries.ts';
 import {
