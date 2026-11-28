@@ -2,11 +2,10 @@ import { lazy, Suspense, useEffect, useState, type JSX } from 'react';
 import { Banner, SiteHeader, UpdateBar, Page } from './components/Frame.tsx';
 import { Guide, Home, StaffSignIn } from './pages/Public.tsx';
 import { Link, match, useLocation, usePageTitle } from './router.tsx';
-import { RuntimeContext, type RuntimeInfo } from './runtimeContext.ts';
+import { ensureRuntime, resetDemo, useRuntimeState, useSaveStatus } from './runtimeHost.ts';
 import { staffSignOut, useSession } from './session.ts';
 import { S } from './strings.ts';
 import { AnnounceProvider, H1, Loading } from './ui.tsx';
-import type { SaveStatus } from './runtime/persistence.ts';
 
 const ParentSignIn = lazy(() => import('./pages/Parent.tsx').then((m) => ({ default: m.ParentSignIn })));
 const ParentBalance = lazy(() => import('./pages/Parent.tsx').then((m) => ({ default: m.ParentBalance })));
@@ -45,6 +44,43 @@ function NotFound() {
   );
 }
 
+/** Office and parent views need the in-page server. Start it, say what is happening, and show the view when it is up. */
+function NeedsRuntime({ children }: { children: JSX.Element }) {
+  const rt = useRuntimeState();
+  useEffect(() => {
+    if (rt.kind === 'idle') void ensureRuntime();
+  }, [rt.kind]);
+  if (rt.kind === 'ready') return children;
+  return <Starting state={rt} />;
+}
+
+function Starting({ state: rt }: { state: Exclude<ReturnType<typeof useRuntimeState>, { kind: 'ready' }> }) {
+  const { path } = useLocation();
+  usePageTitle(S.app.settingUp, path);
+  return (
+    <Page>
+      <div className="stack">
+        <H1>{S.app.name}</H1>
+        {(rt.kind === 'idle' || rt.kind === 'loading') && <Loading label={S.app.starting} />}
+        {rt.kind === 'failed' && (
+          <p role="alert">
+            {S.app.startFailed} {rt.message}
+          </p>
+        )}
+        {(rt.kind === 'busy' || rt.kind === 'lost') && (
+          <div className="stack" role="alert">
+            <h2>{S.banner.otherTabTitle}</h2>
+            <p>{S.banner.otherTab}</p>
+            <button type="button" className="btn primary" onClick={() => void ensureRuntime(true)}>
+              {S.banner.otherTabUse}
+            </button>
+          </div>
+        )}
+      </div>
+    </Page>
+  );
+}
+
 function Routes() {
   const { path } = useLocation();
   const first = (pattern: string) => match(pattern, path);
@@ -72,6 +108,7 @@ function Routes() {
   else if ((p = first('/pay/receipt/:n'))) el = <ParentReceipt n={p.n as string} />;
   else if ((p = first('/pay/statement/:id'))) el = <ParentStatement id={p.id as string} />;
   else el = <NotFound />;
+  const needsRuntime = path.startsWith('/office') || path.startsWith('/pay');
   return (
     <Suspense
       fallback={
@@ -80,7 +117,7 @@ function Routes() {
         </Page>
       }
     >
-      {el}
+      {needsRuntime ? <NeedsRuntime>{el}</NeedsRuntime> : el}
     </Suspense>
   );
 }
@@ -105,7 +142,8 @@ function useIdleSignOut(active: boolean): void {
   }, [active]);
 }
 
-export function App({ info, saved, update }: { info: RuntimeInfo; saved: SaveStatus; update: boolean }) {
+export function App({ update }: { update: boolean }) {
+  const saved = useSaveStatus();
   const { path } = useLocation();
   const session = useSession();
   const [dismissed, setDismissed] = useState(false);
@@ -113,14 +151,12 @@ export function App({ info, saved, update }: { info: RuntimeInfo; saved: SaveSta
   const area = path.startsWith('/office') ? 'office' : path.startsWith('/pay') ? 'parent' : 'public';
   return (
     <AnnounceProvider>
-      <RuntimeContext.Provider value={info}>
-        {update && !dismissed && (
-          <UpdateBar onReload={() => location.reload()} onLater={() => setDismissed(true)} />
-        )}
-        <Banner info={info} saved={saved} />
-        <SiteHeader area={area} />
-        <Routes />
-      </RuntimeContext.Provider>
+      {update && !dismissed && (
+        <UpdateBar onReload={() => location.reload()} onLater={() => setDismissed(true)} />
+      )}
+      <Banner onReset={resetDemo} saved={saved} />
+      <SiteHeader area={area} />
+      <Routes />
     </AnnounceProvider>
   );
 }

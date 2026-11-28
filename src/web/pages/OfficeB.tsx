@@ -65,7 +65,11 @@ export function Imports() {
       result ? staff.get<ImportRow[]>(`imports/${result.importId}/rows`) : Promise.resolve([] as ImportRow[]),
     String(result?.importId ?? 0),
   );
-  const resultRef = useRef<HTMLDivElement>(null);
+  const resultRef = useRef<HTMLHeadingElement>(null);
+  // The result heading takes focus once it has been drawn, so a screen reader reads the outcome.
+  useEffect(() => {
+    if (result) resultRef.current?.focus();
+  }, [result]);
 
   async function onFile(file: File | undefined) {
     if (!file) return;
@@ -94,7 +98,6 @@ export function Imports() {
       announce.say(
         `${S.imports.resultHead}: ${r.applied} ${S.imports.applied}, ${r.exception} ${S.imports.exception}`,
       );
-      setTimeout(() => resultRef.current?.focus(), 0);
     } catch (err) {
       const f = fieldErrors(err);
       setError(f.form || Object.values(f.fields)[0] || S.errors.generic);

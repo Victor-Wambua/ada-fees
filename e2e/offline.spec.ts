@@ -20,7 +20,9 @@ test.describe('offline', () => {
     await page.waitForSelector('#page-title');
     await context.setOffline(true);
     await page.reload();
-    await expect(page.getByRole('heading', { level: 1, name: 'Ada Fees' })).toBeVisible();
+    await expect(
+      page.getByRole('heading', { level: 1, name: 'School fees, matched to the right child' }),
+    ).toBeVisible();
     await expect(page.getByText('You are offline. The demo keeps working.')).toBeVisible();
     await officeSignIn(page, 'bursar');
     await expect(page.getByText('Balanced')).toBeVisible();

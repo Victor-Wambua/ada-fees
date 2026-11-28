@@ -114,6 +114,7 @@ test.describe('keyboard only', () => {
     for (const hash of ['/', '/guide', '/office/signin', '/pay']) {
       await page.goto(`/#${hash}`);
       await page.waitForSelector('#page-title');
+      await expect.poll(() => page.title()).not.toBe('Setting up · Ada Fees');
       titles.add(await page.title());
       expect(await page.locator('h1').count()).toBe(1);
       expect(await page.locator('main').count()).toBe(1);

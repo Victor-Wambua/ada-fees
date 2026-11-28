@@ -9,7 +9,9 @@ export const S = {
     tagline: 'School fees, matched to the right child.',
     skip: 'Skip to the main content',
     loading: 'Loading',
-    starting: 'Setting up the sample school in this browser. This takes a few seconds the first time.',
+    starting:
+      'Setting up the sample school in this browser. The first time this downloads about 400 KB, once.',
+    settingUp: 'Setting up',
     startFailed: 'The demo could not start in this browser. It needs a recent browser with WebAssembly.',
     reload: 'Reload',
     later: 'Not now',
@@ -70,7 +72,7 @@ export const S = {
     main: 'Office sections',
   },
   home: {
-    title: 'Ada Fees',
+    title: 'School fees, matched to the right child',
     lede: 'Parents pay school fees in small amounts, often with a wrong admission number. Ada Fees puts each payment on the right child, term and fee head, and shows the bursar what needs a person.',
     officeHead: 'For the school office',
     officeBody:

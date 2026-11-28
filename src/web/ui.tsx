@@ -258,9 +258,18 @@ export function Check({
   );
 }
 
-/** Moves focus to the first field marked invalid inside `root`, after the errors have rendered. */
+/**
+ * Moves focus to the first field marked invalid inside `root`. The errors are set a moment before they are drawn, so
+ * this looks again on each frame (for up to about a third of a second) until the marked field exists.
+ */
 export function focusFirstInvalid(root: HTMLElement | null): void {
-  setTimeout(() => root?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus(), 0);
+  let tries = 0;
+  const attempt = () => {
+    const el = root?.querySelector<HTMLElement>('[aria-invalid="true"]');
+    if (el) el.focus();
+    else if (tries++ < 20) requestAnimationFrame(attempt);
+  };
+  requestAnimationFrame(attempt);
 }
 
 /** Maps a thrown error onto field messages (when the server named a field) or one form-level message. */

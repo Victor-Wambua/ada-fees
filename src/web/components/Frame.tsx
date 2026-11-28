@@ -4,11 +4,16 @@ import { staffSignOut, useSession } from '../session.ts';
 import { S } from '../strings.ts';
 import { useResource } from '../ui.tsx';
 import { staff } from '../api.ts';
-import type { RuntimeInfo } from '../runtimeContext.ts';
 import { Dialog } from '../ui.tsx';
 
 /** The slim banner that says what is simulated, with Reset and the guided path. Never hidden. */
-export function Banner({ info, saved }: { info: RuntimeInfo; saved: 'saved' | 'unsaved' | 'unavailable' }) {
+export function Banner({
+  onReset,
+  saved,
+}: {
+  onReset: () => Promise<void>;
+  saved: 'saved' | 'unsaved' | 'unavailable';
+}) {
   const [confirm, setConfirm] = useState(false);
   const [online, setOnline] = useState(() => navigator.onLine);
   useEffect(() => {
@@ -48,7 +53,7 @@ export function Banner({ info, saved }: { info: RuntimeInfo; saved: 'saved' | 'u
           <button type="button" className="btn quiet" onClick={() => setConfirm(false)}>
             {S.app.cancel}
           </button>
-          <button type="button" className="btn danger" onClick={() => void info.reset()}>
+          <button type="button" className="btn danger" onClick={() => void onReset()}>
             {S.banner.resetDo}
           </button>
         </div>

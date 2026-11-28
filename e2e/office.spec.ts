@@ -34,7 +34,7 @@ test.describe('the bursar and the approver', () => {
     const dialog = page.getByRole('dialog', { name: 'Apply this payment to a child?' });
     await expect(dialog).toContainText('KES 3,000');
     await dialog.getByRole('button', { name: 'Apply and issue a receipt' }).click();
-    await expect(page.getByText(/Applied\. Receipt R-\d{6} was issued\./)).toBeVisible();
+    await expect(page.locator('main').getByText(/Applied\. Receipt R-\d{6} was issued\./)).toBeVisible();
     await expect(page.locator('article').filter({ hasText: 'adm/1058' })).toHaveCount(0);
 
     // The typed letter O is understood too, and nothing is applied until the person chooses.

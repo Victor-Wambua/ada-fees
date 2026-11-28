@@ -97,7 +97,7 @@ test.describe('a parent pays by prompt', () => {
     await parentSignIn(page);
     gw.down = true;
     await page.getByRole('button', { name: 'Send the prompt' }).click();
-    await expect(page.getByText(/could not reach the payment gateway/i)).toBeVisible();
+    await expect(page.locator('main').getByText(/could not reach the payment gateway/i).first()).toBeVisible();
     await expect(page.getByRole('button', { name: 'Send the prompt' })).toBeVisible();
   });
 

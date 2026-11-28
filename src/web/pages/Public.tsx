@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { DEMO_ACCOUNTS } from '../../shared/demoAccounts.ts';
 import { Link, navigate, useLocation, usePageTitle } from '../router.tsx';
+import { warmRuntime } from '../runtimeHost.ts';
 import { staffSignIn, useSession } from '../session.ts';
 import { S } from '../strings.ts';
 import { Alert, fieldErrors, focusFirstInvalid, FormError, H1, TextField, useAnnounce } from '../ui.tsx';
@@ -20,14 +21,26 @@ export function Home() {
           <section className="section stack" aria-labelledby="h-office">
             <h2 id="h-office">{S.home.officeHead}</h2>
             <p className="prose">{S.home.officeBody}</p>
-            <Link to="/office" className="btn primary">
+            <Link
+              to="/office"
+              className="btn primary"
+              onPointerEnter={warmRuntime}
+              onFocus={warmRuntime}
+              onTouchStart={warmRuntime}
+            >
               {S.home.officeCta}
             </Link>
           </section>
           <section className="section stack" aria-labelledby="h-parent">
             <h2 id="h-parent">{S.home.parentHead}</h2>
             <p className="prose">{S.home.parentBody}</p>
-            <Link to="/pay" className="btn primary">
+            <Link
+              to="/pay"
+              className="btn primary"
+              onPointerEnter={warmRuntime}
+              onFocus={warmRuntime}
+              onTouchStart={warmRuntime}
+            >
               {S.home.parentCta}
             </Link>
           </section>
