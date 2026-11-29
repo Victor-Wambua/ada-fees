@@ -15,6 +15,7 @@ export function Banner({
   saved: 'saved' | 'unsaved' | 'unavailable';
 }) {
   const [confirm, setConfirm] = useState(false);
+  const [open, setOpen] = useState(false);
   const [online, setOnline] = useState(() => navigator.onLine);
   useEffect(() => {
     const on = () => setOnline(true);
@@ -28,13 +29,27 @@ export function Banner({
   }, []);
   return (
     <>
-      <div className="banner" role="region" aria-label="About this demo">
-        <p>{S.banner.text}</p>
-        <div className="row">
-          <Link to="/guide">{S.banner.guide}</Link>
-          <button type="button" className="btn quiet" onClick={() => setConfirm(true)}>
-            {S.banner.reset}
+      <div className="banner" role="region" aria-label={S.banner.detailsLabel}>
+        <div className="banner-line">
+          <p>{S.banner.short}</p>
+          <button
+            type="button"
+            className="btn link"
+            aria-expanded={open}
+            aria-controls="banner-details"
+            onClick={() => setOpen(!open)}
+          >
+            {S.banner.details}
           </button>
+        </div>
+        <div id="banner-details" className="banner-details" hidden={!open}>
+          <p>{S.banner.text}</p>
+          <div className="row">
+            <Link to="/guide">{S.banner.guide}</Link>
+            <button type="button" className="btn quiet" onClick={() => setConfirm(true)}>
+              {S.banner.reset}
+            </button>
+          </div>
         </div>
       </div>
       {saved === 'unavailable' && (

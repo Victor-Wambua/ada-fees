@@ -383,10 +383,12 @@ export function Table({
   caption,
   children,
   stack = true,
+  compact = false,
 }: {
   caption: string;
   children: ReactNode;
   stack?: boolean;
+  compact?: boolean;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [scrolls, setScrolls] = useState(false);
@@ -405,7 +407,10 @@ export function Table({
       className="table-wrap"
       {...(scrolls ? { tabIndex: 0, role: 'region', 'aria-label': caption } : {})}
     >
-      <table className={stack ? 'stack' : undefined} role="table">
+      <table
+        className={[stack ? 'stack' : '', compact ? 'compact' : ''].filter(Boolean).join(' ') || undefined}
+        role="table"
+      >
         <caption>{caption}</caption>
         {children}
       </table>

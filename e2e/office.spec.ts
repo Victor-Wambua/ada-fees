@@ -187,6 +187,7 @@ test.describe('the bursar and the approver', () => {
     await expect(page.getByRole('heading', { name: 'Imported' })).toBeVisible();
     await page.goto('/#/office/check');
     await expect(page.locator('article').first()).toBeVisible();
+    await page.getByRole('button', { name: 'Details' }).click();
     await page.getByRole('button', { name: 'Reset demo' }).click();
     await Promise.all([
       page.waitForEvent('load'),

@@ -6,7 +6,7 @@ import { parseAmountInput } from '../../shared/money.ts';
 import { ApiError, guardian } from '../api.ts';
 import { Page } from '../components/Frame.tsx';
 import { ReceiptSheet, StatementSheet } from '../components/Sheets.tsx';
-import { kes, receiptNo, testReceiptNo } from '../format.ts';
+import { kes, num, receiptNo, testReceiptNo } from '../format.ts';
 import { Link, navigate, useLocation, usePageTitle } from '../router.tsx';
 import { runtimeOrMessage, useStartRuntime } from '../runtimeHost.ts';
 import { guardianSignIn, guardianSignOut, useSession } from '../session.ts';
@@ -200,8 +200,17 @@ export function ParentBalance() {
 
 function ChildLedger({ ledger }: { ledger: GuardianOverview['children'][number] }) {
   const s = ledger.student;
+  const [showPaid, setShowPaid] = useState(false);
+  // Lines grouped by term, in the order the server sent them (oldest term first).
+  const terms: { name: string; lines: typeof ledger.lines }[] = [];
+  for (const l of ledger.lines) {
+    const last = terms.at(-1);
+    if (last && last.name === l.term) last.lines.push(l);
+    else terms.push({ name: l.term, lines: [l] });
+  }
+  const paidCount = ledger.lines.filter((l) => l.balance === 0).length;
   return (
-    <section className="section stack" aria-labelledby={`child-${s.id}`}>
+    <section className="section stack" id={`ledger-${s.id}`} aria-labelledby={`child-${s.id}`}>
       <h2 id={`child-${s.id}`}>
         {s.firstName} <span className="mono muted">({s.admission})</span>, {s.className}
       </h2>
@@ -218,36 +227,73 @@ function ChildLedger({ ledger }: { ledger: GuardianOverview['children'][number] 
         )}
       </dl>
       {ledger.owed === 0 && <p className="muted">{S.parent.nothingOwed}</p>}
-      <Table caption={`${S.parent.ledger}: ${s.firstName}`}>
-        <THead>
-          <Th>{S.student.term}</Th>
-          <Th>{S.student.head}</Th>
-          <Th num>{S.student.billed}</Th>
-          <Th num>{S.student.paid}</Th>
-          <Th num>{S.student.waived}</Th>
-          <Th num>{S.student.balance}</Th>
-        </THead>
-        <TBody>
-          {ledger.lines.map((l) => (
-            <Tr key={l.lineId}>
-              <Td label={S.student.term}>{l.term}</Td>
-              <Td label={S.student.head}>{l.head}</Td>
-              <Td label={S.student.billed} num>
-                {kes(l.invoiced)}
-              </Td>
-              <Td label={S.student.paid} num>
-                {kes(l.paid)}
-              </Td>
-              <Td label={S.student.waived} num>
-                {kes(l.waived)}
-              </Td>
-              <Td label={S.student.balance} num>
-                {kes(l.balance)}
-              </Td>
-            </Tr>
-          ))}
-        </TBody>
-      </Table>
+      {terms.map((t) => {
+        const shown = t.lines.filter((l) => showPaid || l.balance > 0);
+        const owed = t.lines.reduce((a, l) => a + l.balance, 0);
+        return (
+          <div key={t.name} className="term-block">
+            <div className="term-head">
+              <h3>{t.name}</h3>
+              <p className={owed > 0 ? 'num' : 'muted'}>
+                {owed > 0 ? S.parent.termOwed(kes(owed)) : S.parent.allPaid}
+              </p>
+            </div>
+            {shown.length > 0 && (
+              <Table caption={`${t.name}: ${s.firstName}`} stack={false} compact>
+                <THead>
+                  <Th>{S.student.head}</Th>
+                  <Th num>
+                    {S.student.billed} {S.parent.inKes}
+                  </Th>
+                  <Th num>
+                    {S.student.paid} {S.parent.inKes}
+                  </Th>
+                  <Th num>
+                    {S.student.balance} {S.parent.inKes}
+                  </Th>
+                </THead>
+                <TBody>
+                  {shown.map((l) => (
+                    <Tr key={l.lineId}>
+                      <Td label={S.student.head}>
+                        {l.head}
+                        {l.waived > 0 && (
+                          <span className="muted"> ({S.parent.waivedNote(kes(l.waived))})</span>
+                        )}
+                        {l.carried > 0 && (
+                          <span className="muted"> ({S.parent.carriedNote(kes(l.carried))})</span>
+                        )}
+                      </Td>
+                      <Td label={S.student.billed} num>
+                        {num(l.invoiced)}
+                      </Td>
+                      <Td label={S.student.paid} num>
+                        {num(l.paid)}
+                      </Td>
+                      <Td label={S.student.balance} num>
+                        {num(l.balance)}
+                      </Td>
+                    </Tr>
+                  ))}
+                </TBody>
+              </Table>
+            )}
+          </div>
+        );
+      })}
+      {paidCount > 0 && (
+        <p>
+          <button
+            type="button"
+            className="btn quiet"
+            aria-expanded={showPaid}
+            aria-controls={`ledger-${s.id}`}
+            onClick={() => setShowPaid(!showPaid)}
+          >
+            {showPaid ? S.parent.hidePaid : S.parent.showPaid(paidCount)}
+          </button>
+        </p>
+      )}
       <p>
         <Link to={`/pay/statement/${s.id}`}>{S.parent.statement}</Link>
         {ledger.receipts.length > 0 && (
